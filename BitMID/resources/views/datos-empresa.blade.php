@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,45 +9,70 @@
     <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 
     <style>
-        .login-card{
+        .login-card {
             width: 500px;
         }
 
-        .subtitulo{
-            text-align:center;
-            color:#666;
-            margin-bottom:25px;
+        .subtitulo {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
         }
 
-        .campo{
-            margin-bottom:20px;
+        .campo {
+            margin-bottom: 20px;
         }
 
-        .campo label{
-            display:block;
-            margin-bottom:8px;
-            color:#172033;
-            font-weight:bold;
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            color: #172033;
+            font-weight: bold;
         }
 
         .campo select,
-        .campo input{
-            width:100%;
-            padding:14px;
-            border:1px solid #ddd;
-            border-radius:8px;
-            font-size:15px;
+        .campo input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
         }
 
         .campo input:focus,
-        .campo select:focus{
-            outline:none;
-            border-color:#FF991C;
-        }
-        .oculto{
-            display:none;
+        .campo select:focus {
+            outline: none;
+            border-color: #FF991C;
         }
 
+        .oculto {
+            display: none;
+        }
+        .campos-fila {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.campos-fila .campo {
+    flex: 1;
+    min-width: 0;
+}
+
+.campos-fila .campo select {
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .campos-fila {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .campos-fila .campo {
+        width: 100%;
+    }
+}
     </style>
 </head>
 
@@ -62,9 +88,12 @@
         Cuéntanos un poco más sobre tu empresa.
     </p>
 
-    <form action="/perfil" method="GET">
+    <form action="{{ route('sesion.demo') }}" method="POST">
+    @csrf
 
-    <div class="campo" id="campo-giro">
+        <div class="campos-fila">
+
+    <div class="campo">
         <label for="giro">Giro de la empresa</label>
 
         <select name="giro" id="giro" required>
@@ -87,135 +116,117 @@
         </select>
     </div>
 
-    <div class="campo oculto" id="campo-nombre">
-        <label for="empresa">Nombre de la empresa</label>
+</div>
 
-        <input
-            type="text"
-            id="empresa"
-            name="empresa"
-            maxlength="200"
-            placeholder="Ejemplo: Panadería La Esperanza">
-    </div>
+        <div class="campo oculto" id="campo-nombre">
+            <label for="empresa">Nombre de la empresa</label>
 
-    <div class="campo oculto" id="campo-estado">
-        <label for="estado">Estado</label>
+            <input
+                type="text"
+                id="empresa"
+                name="empresa"
+                maxlength="200"
+                placeholder="Ejemplo: Panadería La Esperanza"
+                required>
+        </div>
 
-        <select id="estado" name="estado">
+        <div class="campo oculto" id="campo-estado">
+            <label for="estado">Estado</label>
 
-            <option value="">Seleccione un estado</option>
+            <select id="estado" name="estado" required>
+                <option value="">Seleccione un estado</option>
+                <option>Aguascalientes</option>
+                <option>Baja California</option>
+                <option>Baja California Sur</option>
+                <option>Campeche</option>
+                <option>Chiapas</option>
+                <option>Chihuahua</option>
+                <option>Ciudad de México</option>
+                <option>Coahuila</option>
+                <option>Colima</option>
+                <option>Durango</option>
+                <option>Estado de México</option>
+                <option>Guanajuato</option>
+                <option>Guerrero</option>
+                <option>Hidalgo</option>
+                <option>Jalisco</option>
+                <option>Michoacán</option>
+                <option>Morelos</option>
+                <option>Nayarit</option>
+                <option>Nuevo León</option>
+                <option>Oaxaca</option>
+                <option>Puebla</option>
+                <option>Querétaro</option>
+                <option>Quintana Roo</option>
+                <option>San Luis Potosí</option>
+                <option>Sinaloa</option>
+                <option>Sonora</option>
+                <option>Tabasco</option>
+                <option>Tamaulipas</option>
+                <option>Tlaxcala</option>
+                <option>Veracruz</option>
+                <option>Yucatán</option>
+                <option>Zacatecas</option>
+            </select>
+        </div>
 
-            <option>Aguascalientes</option>
-            <option>Baja California</option>
-            <option>Baja California Sur</option>
-            <option>Campeche</option>
-            <option>Chiapas</option>
-            <option>Chihuahua</option>
-            <option>Ciudad de México</option>
-            <option>Coahuila</option>
-            <option>Colima</option>
-            <option>Durango</option>
-            <option>Estado de México</option>
-            <option>Guanajuato</option>
-            <option>Guerrero</option>
-            <option>Hidalgo</option>
-            <option>Jalisco</option>
-            <option>Michoacán</option>
-            <option>Morelos</option>
-            <option>Nayarit</option>
-            <option>Nuevo León</option>
-            <option>Oaxaca</option>
-            <option>Puebla</option>
-            <option>Querétaro</option>
-            <option>Quintana Roo</option>
-            <option>San Luis Potosí</option>
-            <option>Sinaloa</option>
-            <option>Sonora</option>
-            <option>Tabasco</option>
-            <option>Tamaulipas</option>
-            <option>Tlaxcala</option>
-            <option>Veracruz</option>
-            <option>Yucatán</option>
-            <option>Zacatecas</option>
+        <div class="campo oculto" id="campo-administracion">
+            <label for="administracion">
+                ¿Cómo administras actualmente tu negocio?
+            </label>
 
-        </select>
-    </div>
+            <select id="administracion" name="administracion" required>
+                <option value="">Seleccione una opción</option>
+                <option value="excel">Excel</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="papel">Cuadernos o papel</option>
+                <option value="software">Software administrativo</option>
+                <option value="sistema-propio">Sistema propio</option>
+                <option value="otro">Otro</option>
+            </select>
+        </div>
 
-    <div class="campo oculto" id="campo-municipio">
-        <label for="municipio">Municipio</label>
+        <button type="submit" id="btn-finalizar" style="display:none;">
+            Finalizar Registro
+        </button>
 
-        <input
-            type="text"
-            id="municipio"
-            name="municipio"
-            maxlength="50"
-            placeholder="Ejemplo: Mérida">
-    </div>
-
-    <div class="campo oculto" id="campo-administracion">
-        <label for="administracion">
-            ¿Cómo administras actualmente tu negocio?
-        </label>
-
-        <select id="administracion" name="administracion">
-
-            <option value="">Seleccione una opción</option>
-            <option value="excel">Excel</option>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="papel">Cuadernos o papel</option>
-            <option value="software">Software administrativo</option>
-            <option value="sistema-propio">Sistema propio</option>
-            <option value="otro">Otro</option>
-
-        </select>
-    </div>
-
-    <button
-        type="submit"
-        id="btn-finalizar"
-        style="display:none;">
-        Finalizar Registro
-    </button>
-
-</form>
+    </form>
 
 </div>
+
 <script>
-        document.getElementById('giro').addEventListener('change', function () {
-            if (this.value !== '') {
-                document.getElementById('campo-empleados').style.display = 'block';
-            }
-        });
 
-        document.getElementById('empleados').addEventListener('change', function () {
-            if (this.value !== '') {
-                document.getElementById('campo-nombre').style.display = 'block';
-            }
-        });
+    document.getElementById('giro').addEventListener('change', function () {
+        if (this.value !== '') {
+            document.getElementById('campo-empleados').style.display = 'block';
+        }
+    });
 
-        document.getElementById('empresa').addEventListener('input', function () {
-            if (this.value.trim() !== '') {
-                document.getElementById('campo-estado').style.display = 'block';
-            }
-        });
+    document.getElementById('empleados').addEventListener('change', function () {
+        if (this.value !== '') {
+            document.getElementById('campo-nombre').style.display = 'block';
+        }
+    });
 
-        document.getElementById('estado').addEventListener('change', function () {
-            if (this.value !== '') {
-                document.getElementById('campo-municipio').style.display = 'block';
-            }
-        });
+    document.getElementById('empresa').addEventListener('input', function () {
+        if (this.value.trim() !== '') {
+            document.getElementById('campo-estado').style.display = 'block';
+        }
+    });
 
-        document.getElementById('municipio').addEventListener('input', function () {
-            if (this.value.trim() !== '') {
-                document.getElementById('campo-administracion').style.display = 'block';
-            }
-        });
+    document.getElementById('estado').addEventListener('change', function () {
+        if (this.value !== '') {
+            document.getElementById('campo-administracion').style.display = 'block';
+        }
+    });
 
-        document.getElementById('administracion').addEventListener('change', function () {
-            if (this.value !== '') {
-                document.getElementById('btn-finalizar').style.display = 'block';
-            }
-        });
+    document.getElementById('administracion').addEventListener('change', function () {
+        if (this.value !== '') {
+            document.getElementById('btn-finalizar').style.display = 'block';
+        }
+    });
+
 </script>
+
 </body>
 </html>

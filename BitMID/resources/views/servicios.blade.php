@@ -12,7 +12,7 @@
                 <p class="sub-servicios">Nuestras soluciones</p>
 
                 <p class="subtitulo">
-                    Tecnología pensada para las necesidades de tu empresa.
+                    Tecnología pensada para las necesidades de tu empresa
                 </p>
 
                 <div class="tarjetas">

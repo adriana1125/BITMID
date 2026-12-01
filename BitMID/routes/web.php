@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -87,11 +86,15 @@ Route::get('/datos-empresa', function () {
     return view('datos-empresa');
 });
 
-// Simular inicio de sesión o registro
+// Finalizar registro o iniciar sesión
 Route::post('/sesion-demo', function () {
+
     session(['usuario_demo' => true]);
 
-    return redirect()->route('servicios');
+    request()->session()->regenerate();
+
+    return redirect()->route('perfil');
+
 })->name('sesion.demo');
 
 // Cerrar sesión
@@ -128,7 +131,6 @@ Route::post('/perfil/actualizar-general', function (\Illuminate\Http\Request $re
         'giro' => 'required|string|max:100',
         'empleados' => 'required|string|max:100',
         'estado' => 'required|string|max:100',
-        'municipio' => 'required|string|max:100',
     ]);
 
     session(['empresa_general' => $datos]);
@@ -157,16 +159,18 @@ Route::get('/contacto', function () {
     return view('contacto');
 })->name('contacto');
 
-// Catálogo de servicios para usuarios registrados
+// Catálogo de servicios
 Route::get('/servicios', function () {
-
-    if (!session()->has('usuario_demo')) {
-        return redirect()->route('login');
-    }
 
     $servicios = obtenerServicios();
 
-    return view('servicios', compact('servicios'));
+    // Si el usuario inició sesión
+    if (session()->has('usuario_demo')) {
+        return view('servicios', compact('servicios'));
+    }
+
+    // Si es visitante, mostrar los servicios de la página pública
+    return redirect()->to(route('inicio') . '#servicios');
 
 })->name('servicios');
 

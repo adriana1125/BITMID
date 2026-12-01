@@ -1,5 +1,5 @@
 
-/* Configuración general */
+/* CONFIGURACIÓN GENERAL */
 
 * {
     margin: 0;
@@ -11,7 +11,9 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Barra de navegación */
+/* =================================
+   BARRA DE NAVEGACIÓN
+================================= */
 
 header {
     position: sticky;
@@ -24,14 +26,12 @@ header {
     justify-content: space-between;
     align-items: center;
     gap: 24px;
-
     background-color: white;
     padding: 15px 5%;
-
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Logotipo y nombre alineados horizontalmente */
+/* LOGOTIPO */
 
 .container-fluid {
     display: flex;
@@ -62,7 +62,7 @@ header {
     line-height: 1;
 }
 
-/* Menú */
+/* MENÚ DE NAVEGACIÓN */
 
 .menu {
     display: flex;
@@ -74,7 +74,6 @@ header {
     text-decoration: none;
     color: #333;
     font-size: 15px;
-
     transition: color 0.3s;
 }
 
@@ -82,46 +81,125 @@ header {
     color: #FF991C;
 }
 
-.boton-login a,
-.boton-login button {
-    display: inline-block;
+/* =================================
+   MENÚ DESPLEGABLE DE PERFIL
+================================= */
 
-    background-color: #FF991C;
-    color: #172033;
+.boton-login {
+    display: flex;
+    align-items: center;
+}
 
-    text-decoration: none;
-    padding: 12px 20px;
+.dropdown-perfil {
+    position: relative;
+}
 
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
+/* BOTÓN CIRCULAR DE PERFIL */
+
+.btn-perfil {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     border: none;
+    border-radius: 50%;
+    background-color: #f2f2f2;
+    color: #172033;
+
+    font-size: 19px;
     cursor: pointer;
 
-    transition: background-color 0.3s;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
 }
 
-.boton-login a:hover,
-.boton-login button:hover {
-    background-color: #e68a0e;
+.btn-perfil:hover {
+    background-color: #e8e8e8;
+    transform: scale(1.05);
 }
 
-.boton-login form {
-    display: inline-block;
+.btn-perfil:focus-visible {
+    outline: 3px solid #FF991C;
+    outline-offset: 3px;
+}
+
+/* CONTENEDOR DEL DROPDOWN */
+
+.dropdown-menu-perfil {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 190px;
+
+    padding: 8px 0;
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+    z-index: 1100;
+}
+
+/* MOSTRAR MENÚ */
+
+.dropdown-menu-perfil.activo {
+    display: block;
+}
+
+/* ENLACES Y BOTONES DEL MENÚ */
+
+.dropdown-menu-perfil a,
+.dropdown-menu-perfil form button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px 16px;
+
+    border: none;
+    background: transparent;
+    color: #172033;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+    box-sizing: border-box;
+
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-menu-perfil a:hover,
+.dropdown-menu-perfil form button:hover {
+    background-color: #f5f5f5;
+}
+
+.dropdown-menu-perfil i {
+    width: 18px;
+    text-align: center;
+}
+
+.dropdown-menu-perfil form {
+    display: block;
+    width: 100%;
     margin: 0;
 }
 
-.boton-login button {
-    line-height: normal;
-}
+/* =================================
+   HERO
+================================= */
 
 .hero {
     height: 450px;
 
-    background-image: 
-        
-        url('https://api.mapbox.com/styles/v1/a21203210/cmuwv72xm006k01rwf7wbglsu/static/pin-l+4682b4(-89.6125,21.04465)/-89.6332,20.953,11.93,0,45/1280x720@2x.png?attribution=false&logo=false&access_token=pk.eyJ1IjoiYTIxMjAzMjEwIiwiYSI6ImNtdXJteGE2aTAwMXUyd3B6MXY3bmJmZGoifQ.WeGbBhGLoSFhPIAswsqCMA');
+    background-image:
+        url('https://api.mapbox.com/styles/v1/a21203210/cmuwv72xm006k01rwf7wbglsu/static/pin-l+4682b4(-89.6125,21.04465)/-89.6332,20.953,11.93,0,45/1280x720@2x.png?attribution=false&logo=false&access_token=pk.eyJ1IjoiYTIxMDMyMTAiLCJhIjoiY21ydG1hNmkwMDF1MnV3cHoxdjduYmZkaiJ9.WeGbBhGLoSFhPIAswsqCMA');
 
     background-size: cover;
     background-position: center;
@@ -150,7 +228,9 @@ header {
     line-height: 1.6;
 }
 
-/* Estilo de info */
+/* =================================
+   SECCIÓN NOSOTROS
+================================= */
 
 .nosotros {
     padding: 100px 20px;
@@ -191,6 +271,7 @@ header {
     line-height: 1.8;
     color: #555;
 }
+
 .etiqueta {
     color: #a8630e;
     font-size: 14px;
@@ -200,7 +281,7 @@ header {
 }
 
 .nosotros h2 {
-   color: #172033;
+    color: #172033;
     letter-spacing: 2px;
     font-size: 46px;
     margin-bottom: 15px;
@@ -215,7 +296,9 @@ header {
     margin: 0 auto;
 }
 
-/* Estilos de servicios */
+/* =================================
+   SECCIÓN SERVICIOS
+================================= */
 
 .servicios {
     padding: 100px 20px;
@@ -229,22 +312,26 @@ header {
 }
 
 .servicios h2 {
-   color: #172033;
+    color:#172033 ;
     letter-spacing: 2px;
     font-size: 46px;
     margin-bottom: 15px;
 }
-.sub-servicios{
-    font-size: 28px;
-    color: #ffebcd;
+
+.sub-servicios {
+    font-size: 34px;
+    color: #ffffff;
     letter-spacing: 0px;
     font-weight: 600;
     margin-bottom: 25px;
 }
+
 .subtitulo {
-    color: #666;
-    font-size: 17px;
-    margin-bottom: 50px;
+   font-size: 28px;
+    color:#172033;
+    letter-spacing: 0px;
+    font-weight: 600;
+    margin-bottom: 25px;
 }
 
 .tarjetas {
@@ -255,10 +342,8 @@ header {
 
 .tarjeta {
     background-color: white;
-
     width: 100%;
     padding: 35px 25px;
-
     border-radius: 12px;
 
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -286,7 +371,9 @@ header {
     line-height: 1.6;
 }
 
-/* Estilos de formulario */
+/* =================================
+   FORMULARIO DE CONTACTO
+================================= */
 
 .contacto {
     padding: 100px 20px;
@@ -326,7 +413,6 @@ header {
 .campo textarea {
     width: 100%;
     padding: 14px;
-
     border: 1px solid #ddd;
     border-radius: 8px;
 
@@ -361,6 +447,10 @@ header {
     background-color: #FF991C;
 }
 
+/* =================================
+   FOOTER
+================================= */
+
 .footer {
     background-color: #FF991C;
     color: white;
@@ -370,12 +460,10 @@ header {
 .footer-contenido {
     max-width: 1100px;
     margin: 0 auto;
-
     padding: 0 20px 50px;
 
     display: flex;
     justify-content: space-between;
-
     gap: 50px;
 }
 
@@ -422,15 +510,16 @@ header {
 
 .footer-inferior {
     border-top: 1px solid #FF991C;
-
     text-align: center;
-
     padding: 20px;
-
     color: #172033;
     font-size: 14px;
 }
-/* Sección de ubicación en Contacto */
+
+/* =================================
+   UBICACIÓN EN CONTACTO
+================================= */
+
 #inicio-contacto.hero {
     height: auto;
     min-height: 590px;
@@ -439,7 +528,6 @@ header {
     align-items: center;
 }
 
-/* Contenedor de ubicación */
 #inicio-contacto .ubicacion-info {
     width: 100%;
     max-width: 640px;
@@ -447,7 +535,6 @@ header {
     text-align: left;
 }
 
-/* Mapa de Google */
 #inicio-contacto .ubicacion-info iframe {
     display: block;
     width: 100%;
@@ -459,52 +546,10 @@ header {
 #inicio-contacto .ubicacion-info p {
     color: #ffffff;
 }
-/* Adaptación para celulares */
-@media (max-width: 768px) {
 
-    #inicio-contacto.hero {
-        min-height: auto;
-        padding: 30px 15px;
-    }
-
-    #inicio-contacto .ubicacion-info iframe {
-        height: 350px;
-    }
-
-
-
-    .tarjetas {
-        flex-direction: column;
-    }
-
-    .navbar {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .menu {
-        flex-direction: column;
-        align-items: center;
-        gap: 15px;
-    }
-
-    .hero h1 {
-    font-size: 36px;
-    }
-    
-    .footer-contenido {
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
-    }
-
-    .ventajas-grid {
-    grid-template-columns: 1fr;
-    }
-
-}
-
-/* Estadísticas */
+/* =================================
+   ESTADÍSTICAS
+================================= */
 
 .estadisticas {
     background-color: #ffffff;
@@ -524,7 +569,6 @@ header {
 .estadistica {
     background: #fff;
     min-width: 200px;
-
     padding: 30px 25px;
     border-radius: 12px;
 
@@ -550,7 +594,9 @@ header {
     font-size: 16px;
 }
 
-/* Ventajas */
+/* =================================
+   VENTAJAS
+================================= */
 
 .ventajas {
     padding: 100px 20px;
@@ -602,19 +648,21 @@ header {
     line-height: 1.7;
 }
 
-/* Proceso de trabajo */
-
-.proceso {
-    padding: 100px 20px;
-    background-color: white;
-}
-
 .ventaja img {
     width: 100%;
     height: 180px;
     object-fit: cover;
     border-radius: 10px;
     margin-bottom: 15px;
+}
+
+/* =================================
+   PROCESO DE TRABAJO
+================================= */
+
+.proceso {
+    padding: 100px 20px;
+    background-color: white;
 }
 
 .proceso-contenido {
@@ -646,6 +694,7 @@ header {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     transition: transform 0.3s ease;
 }
+
 .paso-img {
     width: 100%;
     height: 140px;
@@ -657,13 +706,15 @@ header {
 .paso:hover {
     transform: translateY(-5px);
 }
-.subtitulo-seccion{
+
+.subtitulo-seccion {
     font-size: 28px;
     color: #c67700;
     letter-spacing: 0px;
     font-weight: 600;
     margin-bottom: 25px;
 }
+
 .numero {
     width: 60px;
     height: 60px;
@@ -671,9 +722,11 @@ header {
     background-color: #f0a12a;
     color: white;
     border-radius: 50%;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     font-size: 24px;
     font-weight: bold;
 }
@@ -687,6 +740,10 @@ header {
     color: #555;
     line-height: 1.6;
 }
+
+/* =================================
+   TRANSICIONES
+================================= */
 
 .transicion {
     height: 180px;
@@ -710,6 +767,10 @@ header {
     );
 }
 
+/* =================================
+   REDES SOCIALES
+================================= */
+
 .redes-sociales {
     display: flex;
     justify-content: center;
@@ -722,9 +783,11 @@ header {
     height: 45px;
     background: rgba(255,255,255,0.15);
     border-radius: 50%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     color: #172033;
     font-size: 20px;
     transition: all 0.3s ease;
@@ -736,7 +799,10 @@ header {
     transform: translateY(-4px);
 }
 
-/* TARJETAS INTERACTIVAS DEL PROCESO */
+/* =================================
+   TARJETAS INTERACTIVAS DEL PROCESO
+================================= */
+
 .paso-boton {
     border: none;
     font-family: inherit;
@@ -750,15 +816,20 @@ header {
     outline-offset: 4px;
 }
 
-/* FONDO OSCURO DEL MODAL */
+/* =================================
+   MODAL DEL PROCESO
+================================= */
+
 .modal-proceso {
     position: fixed;
     inset: 0;
     z-index: 9999;
     background-color: rgba(23, 32, 51, 0.75);
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 20px;
 }
 
@@ -766,7 +837,6 @@ header {
     display: none !important;
 }
 
-/* CUADRO BLANCO DEL MODAL */
 .modal-contenido {
     background-color: white;
     width: 100%;
@@ -778,7 +848,6 @@ header {
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
 }
 
-/* BOTÓN PARA CERRAR */
 .modal-cerrar {
     position: absolute;
     top: 12px;
@@ -790,7 +859,6 @@ header {
     color: #172033;
 }
 
-/* TÍTULO Y DESCRIPCIÓN */
 .modal-contenido h2 {
     color: #172033;
     margin-bottom: 20px;
@@ -803,12 +871,10 @@ header {
     margin-bottom: 18px;
 }
 
-/* MENSAJE PARA INICIAR SESIÓN */
 .modal-mensaje {
     font-weight: bold;
 }
 
-/* ENLACE DE INICIAR SESIÓN */
 .modal-login {
     display: inline-block;
     background-color: #FF991C;
@@ -823,6 +889,10 @@ header {
 .modal-login:hover {
     background-color: #e88912;
 }
+
+/* =================================
+   BOTÓN DE SERVICIOS
+================================= */
 
 .servicio-boton {
     margin-top: 18px;
@@ -849,7 +919,6 @@ header {
 .servicio-boton:hover span {
     transform: translateX(5px);
 }
-
 
 /* =================================
    FORMULARIO DE SOLICITUD DE SERVICIOS
@@ -968,7 +1037,69 @@ header {
     background-color: #e9850c;
 }
 
+/* =================================
+   CAMPOS Y ELEMENTOS OCULTOS
+================================= */
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: #FF991C;
+}
+
+.oculto {
+    display: none;
+}
+
+/* =================================
+   DISEÑO RESPONSIVO
+================================= */
+
+@media (max-width: 768px) {
+
+    #inicio-contacto.hero {
+        min-height: auto;
+        padding: 30px 15px;
+    }
+
+    #inicio-contacto .ubicacion-info iframe {
+        height: 350px;
+    }
+
+    .tarjetas {
+        flex-direction: column;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .footer-contenido {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .ventajas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* RESPONSIVO DEL FORMULARIO */
+
 @media (max-width: 600px) {
+
     .solicitud-servicio {
         padding: 35px 5%;
     }
@@ -981,14 +1112,3 @@ header {
         font-size: 28px;
     }
 }
-
-.campo input:focus,
-.campo select:focus{
-    outline:none;
-    border-color:#FF991C;
-}
-
-.oculto{
-    display:none;
-}
-

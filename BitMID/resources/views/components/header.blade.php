@@ -53,32 +53,52 @@
             </li>
         </ul>
 
-        <div class="boton-login">
+      
+<div class="boton-login">
+
+    <div class="dropdown-perfil">
+
+        <!-- Botón del icono de perfil -->
+        <button type="button"
+                class="btn-perfil"
+                id="btnPerfil"
+                aria-label="Menú de usuario"
+                aria-expanded="false">
+
+            <i class="fa-solid fa-user"></i>
+
+        </button>
+
+        <!-- Menú desplegable -->
+        <div class="dropdown-menu-perfil" id="menuPerfil">
 
             @if(session()->has('usuario_demo'))
 
-                <!-- Botón Perfil -->
+                <!-- Opciones para usuarios con sesión iniciada -->
                 <a href="{{ route('perfil') }}">
-                    Perfil
+                    <i class="fa-regular fa-user"></i>
+                    Mi perfil
                 </a>
 
-                <!-- Botón Cerrar sesión -->
-                <form action="{{ route('cerrar.sesion') }}" method="POST" style="display: inline;">
+                <form action="{{ route('cerrar.sesion') }}" method="POST">
                     @csrf
 
-                    <button type="submit" class="btn-registro btn-cerrar-sesion">
+                    <button type="submit">
+                        <i class="fa-solid fa-right-from-bracket"></i>
                         Cerrar sesión
                     </button>
                 </form>
 
             @else
 
-                <!-- Botones para visitantes -->
+                <!-- Opciones para visitantes -->
                 <a href="{{ route('login') }}">
-                    Iniciar Sesión
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Iniciar sesión
                 </a>
 
-                <a href="{{ route('registro') }}" class="btn-registro">
+                <a href="{{ route('registro') }}">
+                    <i class="fa-solid fa-user-plus"></i>
                     Registrarse
                 </a>
 
@@ -86,5 +106,56 @@
 
         </div>
 
+    </div>
+
+</div>
+
     </nav>
 </header>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const botonPerfil = document.getElementById('btnPerfil');
+    const menuPerfil = document.getElementById('menuPerfil');
+
+    if (botonPerfil && menuPerfil) {
+
+        // Abrir y cerrar el menú
+        botonPerfil.addEventListener('click', function () {
+
+            menuPerfil.classList.toggle('activo');
+
+            const abierto = menuPerfil.classList.contains('activo');
+
+            botonPerfil.setAttribute('aria-expanded', abierto);
+
+        });
+
+        // Cerrar al hacer clic fuera del menú
+        document.addEventListener('click', function (event) {
+
+            if (!botonPerfil.contains(event.target) &&
+                !menuPerfil.contains(event.target)) {
+
+                menuPerfil.classList.remove('activo');
+                botonPerfil.setAttribute('aria-expanded', 'false');
+
+            }
+
+        });
+
+        // Cerrar con la tecla Escape
+        document.addEventListener('keydown', function (event) {
+
+            if (event.key === 'Escape') {
+                menuPerfil.classList.remove('activo');
+                botonPerfil.setAttribute('aria-expanded', 'false');
+            }
+
+        });
+
+    }
+
+});
+</script>
