@@ -7,6 +7,7 @@
     <title>Crear Cuenta | BitMID</title>
 
     <link rel="stylesheet" href="{{ asset('css/login.css') }}">
+     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body>
 
@@ -40,6 +41,17 @@
             name="password_confirmation"
             placeholder="••••••••"
         />
+
+        <div
+                    class="g-recaptcha campo"
+                    data-sitekey="{{ env('RECAPTCHA_SITE_KEY') }}"
+                ></div>
+
+                @error('captcha')
+                    <span class="text-danger" style="color: red; font-size: 0.9em;">
+                        {{ $message }}
+                    </span>
+                @enderror
 
         <button type="submit">
             Registrarme

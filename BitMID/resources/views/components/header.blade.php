@@ -13,7 +13,7 @@
      <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-{{-- Estilos particulares de cada vista --}}
+
 @if($pageCss)
     <link rel="stylesheet" href="{{ asset($pageCss) }}">
 @endif
