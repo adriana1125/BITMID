@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="{{ asset($pageCss) }}">
 @endif
 
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <x-recaptcha-scripts />
     
 </head>
 

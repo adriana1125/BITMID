@@ -90,6 +90,7 @@
 
     <form action="{{ route('sesion.demo') }}" method="POST">
     @csrf
+    <input type="hidden" name="flow" value="registro">
 
         <div class="campos-fila">
 

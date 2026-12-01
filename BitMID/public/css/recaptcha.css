@@ -1,0 +1,20 @@
+.captcha-submit:disabled {
+    cursor: not-allowed !important;
+    opacity: 0.55 !important;
+    filter: grayscale(0.2);
+}
+
+.captcha-status {
+    margin: 8px 0 16px;
+    min-height: 1.2em;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.captcha-status[data-state="success"] {
+    color: #18794e;
+}
+
+.captcha-status[data-state="error"] {
+    color: #b42318;
+}

@@ -8,7 +8,8 @@
                 Cuéntanos sobre tu proyecto y nos pondremos en contacto contigo.
             </p>
 
-            <form class="formulario">
+            <form class="formulario" action="{{ route('contacto.enviar') }}" method="POST">
+                @csrf
 
                 <div class="campo">
                     <label for="nombre">Nombre</label>
@@ -17,6 +18,7 @@
                         id="nombre"
                         name="nombre"
                         placeholder="Escribe tu nombre"
+                        required
                     >
                 </div>
 
@@ -27,6 +29,7 @@
                         id="correo"
                         name="correo"
                         placeholder="ejemplo@correo.com"
+                        required
                     >
                 </div>
 
@@ -37,13 +40,18 @@
                         name="mensaje"
                         placeholder="Cuéntanos sobre tu proyecto"
                         rows="5"
+                        required
                     ></textarea>
                 </div>
 
                 <div
                     class="g-recaptcha campo"
-                    data-sitekey="{{ env('RECAPTCHA_SITE_KEY') }}"
+                    data-sitekey="{{ config('services.recaptcha.site_key') }}"
                 ></div>
+
+                @if (session('success'))
+                    <p class="captcha-status" data-state="success" role="status">{{ session('success') }}</p>
+                @endif
 
                 @error('captcha')
                     <span class="text-danger" style="color: red; font-size: 0.9em;">
@@ -51,7 +59,7 @@
                     </span>
                 @enderror
 
-                <button type="submit">
+                <button type="submit" class="captcha-submit" disabled aria-disabled="true">
                     Enviar mensaje
                 </button>
 
