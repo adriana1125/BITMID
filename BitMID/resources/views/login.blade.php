@@ -6,6 +6,7 @@
     <title>Iniciar Sesión | BitMID</title>
 
     <link rel="stylesheet" href="{{ asset('css/login.css') }}">
+    <x-recaptcha-scripts />
 </head>
 <body>
 
@@ -40,7 +41,18 @@
                     required>
             </div>
 
-            <button type="submit">
+            <div
+                    class="g-recaptcha campo"
+                    data-sitekey="{{ config('services.recaptcha.site_key') }}"
+                ></div>
+
+                @error('captcha')
+                    <span class="text-danger" style="color: red; font-size: 0.9em;">
+                        {{ $message }}
+                    </span>
+                @enderror
+
+            <button type="submit" class="captcha-submit" disabled aria-disabled="true">
                 Iniciar sesión
             </button>
 

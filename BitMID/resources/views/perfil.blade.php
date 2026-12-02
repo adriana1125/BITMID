@@ -253,6 +253,14 @@
             color: #192236;
         }
 
+        /* ASTERISCO DE CAMPO OBLIGATORIO */
+
+        .required-mark {
+            color: #dc3545;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
         .edit-field input,
         .edit-field select,
         .edit-field textarea {
@@ -302,6 +310,14 @@
             margin-bottom: 25px;
         }
 
+        .alert-error {
+            background: #f8d7da;
+            color: #842029;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
         @media (max-width: 768px) {
             .edit-grid {
                 grid-template-columns: 1fr;
@@ -312,6 +328,7 @@
                 flex-wrap: wrap;
             }
         }
+
         /* PIE */
 
         .footer {
@@ -368,7 +385,6 @@
 
     <x-header/>
 
-
     <main class="container">
 
         @if(session('success'))
@@ -376,6 +392,18 @@
                 {{ session('success') }}
             </div>
         @endif
+
+        @if($errors->any())
+            <div class="alert-error">
+                <strong>No se pudo guardar la información.</strong>
+                <ul>
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <!-- BIENVENIDA -->
 
         <div class="welcome">
@@ -392,7 +420,6 @@
             </p>
 
         </div>
-
 
         <!-- INFORMACIÓN PRINCIPAL -->
 
@@ -420,16 +447,17 @@
 
         </div>
 
-
         <!-- INFORMACIÓN GENERAL -->
 
         <div class="section-header">
+
             <h2 class="section-title">Información general</h2>
 
             <button type="button" class="btn-section-edit"
                 onclick="mostrarFormulario('form-general')">
                 ✎ Editar
             </button>
+
         </div>
 
         <!-- FORMULARIO DE EDICIÓN GENERAL -->
@@ -444,64 +472,116 @@
 
             <div class="edit-grid">
 
-                <div class="edit-field">
-                    <label>Correo electrónico</label>
-                    <input type="email" name="correo"
-                        value="{{ session('empresa_general.correo', $empresa->correo ?? 'contacto@empresa.com') }}"
-                        required>
-                </div>
+                <!-- CORREO ELECTRÓNICO -->
 
                 <div class="edit-field">
-                    <label>Nombre de la empresa</label>
-                    <input type="text" name="nombre"
-                        value="{{ session('empresa_general.nombre', $empresa->nombre ?? 'Tecnologías del Sureste S.A. de C.V.') }}"
+
+                    <label>
+                        Correo electrónico <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        name="correo"
+                        value="{{ old('correo', session('empresa_general.correo', $empresa->correo ?? 'contacto@empresa.com')) }}"
                         required>
+
                 </div>
 
+                <!-- NOMBRE DE LA EMPRESA -->
+
                 <div class="edit-field">
-                    <label>Giro empresarial</label>
+
+                    <label>
+                        Nombre de la empresa <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="nombre"
+                        value="{{ old('nombre', session('empresa_general.nombre', $empresa->nombre ?? 'Tecnologías del Sureste S.A. de C.V.')) }}"
+                        required>
+
+                </div>
+
+                <!-- GIRO EMPRESARIAL -->
+
+                <div class="edit-field">
+
+                    <label>
+                        Giro empresarial <span class="required-mark">*</span>
+                    </label>
+
                     <select name="giro" required>
+
                         @foreach(['Servicios', 'Comercio', 'Manufactura'] as $giro)
+
                             <option value="{{ $giro }}"
-                                {{ session('empresa_general.giro', $empresa->giro ?? 'Servicios') == $giro ? 'selected' : '' }}>
+                                {{ old('giro', session('empresa_general.giro', $empresa->giro ?? 'Servicios')) == $giro ? 'selected' : '' }}>
+
                                 {{ $giro }}
+
                             </option>
+
                         @endforeach
+
                     </select>
+
                 </div>
 
-                <div class="edit-field">
-                    <label>Número de empleados</label>
-                    <input type="text" name="empleados"
-                        value="{{ session('empresa_general.empleados', $empresa->empleados ?? '15 - 50 empleados') }}"
-                        required>
-                </div>
+                <!-- NÚMERO DE EMPLEADOS -->
 
                 <div class="edit-field">
-                    <label>Estado</label>
-                    <input type="text" name="estado"
-                        value="{{ session('empresa_general.estado', $empresa->estado ?? 'Yucatán') }}"
+
+                    <label>
+                        Número de empleados <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="empleados"
+                        value="{{ old('empleados', session('empresa_general.empleados', $empresa->empleados ?? '15 - 50 empleados')) }}"
                         required>
+
                 </div>
 
+                <!-- ESTADO -->
+
                 <div class="edit-field">
-                    <label>Municipio</label>
-                    <input type="text" name="municipio"
-                        value="{{ session('empresa_general.municipio', $empresa->municipio ?? 'Mérida') }}"
+
+                    <label>
+                        Estado <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="estado"
+                        value="{{ old('estado', session('empresa_general.estado', $empresa->estado ?? 'Yucatán')) }}"
                         required>
+
                 </div>
 
             </div>
 
+            <!-- BOTONES -->
+
             <div class="edit-actions">
-                <button type="button" class="btn-cancel"
-                    onclick="ocultarFormulario('form-general')">
+
+                <button
+                    type="button"
+                    class="btn-cancel"
+                    onclick="validarCancelarFormulario('form-general')">
+
                     Cancelar
+
                 </button>
 
                 <button type="submit" class="btn-save">
+
                     Guardar cambios
+
                 </button>
+
             </div>
 
         </form>
@@ -540,24 +620,21 @@
                 <h3>{{ session('empresa_general.estado', $empresa->estado ?? 'Yucatán') }}</h3>
             </div>
 
-            <div class="info-card">
-                <div class="info-icon">🌎</div>
-                <small>Municipio</small>
-                <h3>{{ session('empresa_general.municipio', $empresa->municipio ?? 'Mérida') }}</h3>
-            </div>
-
         </div>
-
 
         <!-- INFORMACIÓN COMPLEMENTARIA -->
 
         <div class="section-header">
+
             <h2 class="section-title">Información complementaria</h2>
 
             <button type="button" class="btn-section-edit"
                 onclick="mostrarFormulario('form-complementaria')">
+
                 ✎ Editar
+
             </button>
+
         </div>
 
         <!-- FORMULARIO DE EDICIÓN COMPLEMENTARIA -->
@@ -573,34 +650,53 @@
             <div class="edit-grid">
 
                 <div class="edit-field">
+
                     <label>Teléfono de contacto</label>
-                    <input type="tel" name="telefono"
-                        value="{{ session('empresa_complementaria.telefono', $empresa->telefono ?? '999 123 4567') }}"
+
+                    <input
+                        type="tel"
+                        name="telefono"
+                        value="{{ old('telefono', session('empresa_complementaria.telefono', $empresa->telefono ?? '999 123 4567')) }}"
                         required>
+
                 </div>
 
                 <div class="edit-field">
+
                     <label>Sitio web</label>
-                    <input type="text" name="sitio_web"
-                        value="{{ session('empresa_complementaria.sitio_web', $empresa->sitio_web ?? 'www.empresa.com') }}">
+
+                    <input
+                        type="text"
+                        name="sitio_web"
+                        value="{{ old('sitio_web', session('empresa_complementaria.sitio_web', $empresa->sitio_web ?? 'www.empresa.com')) }}">
+
                 </div>
 
                 <div class="edit-field" style="grid-column: 1 / -1;">
+
                     <label>Descripción de la empresa</label>
-                    <textarea name="descripcion">{{ session('empresa_complementaria.descripcion', $empresa->descripcion ?? 'Empresa dedicada a ofrecer soluciones tecnológicas.') }}</textarea>
+
+                    <textarea name="descripcion">{{ old('descripcion', session('empresa_complementaria.descripcion', $empresa->descripcion ?? 'Empresa dedicada a ofrecer soluciones tecnológicas.')) }}</textarea>
+
                 </div>
 
             </div>
 
             <div class="edit-actions">
+
                 <button type="button" class="btn-cancel"
                     onclick="ocultarFormulario('form-complementaria')">
+
                     Cancelar
+
                 </button>
 
                 <button type="submit" class="btn-save">
+
                     Guardar cambios
+
                 </button>
+
             </div>
 
         </form>
@@ -624,11 +720,13 @@
             <div class="info-card">
                 <div class="info-icon">📅</div>
                 <small>Fecha de registro</small>
+
                 <h3>
                     {{ isset($empresa->created_at)
                         ? $empresa->created_at->format('d/m/Y')
                         : '20/11/2026' }}
                 </h3>
+
             </div>
 
             <div class="info-card">
@@ -641,7 +739,6 @@
 
     </main>
 
-
     <!-- FOOTER -->
 
     <footer class="footer">
@@ -650,14 +747,55 @@
 
     </footer>
 
+    <!-- JAVASCRIPT -->
+
     <script>
+
+        // Mostrar formulario de edición
+
         function mostrarFormulario(id) {
+
             document.getElementById(id).style.display = 'block';
+
         }
 
+
+        // Ocultar formulario
+
         function ocultarFormulario(id) {
+
             document.getElementById(id).style.display = 'none';
+
         }
+
+
+        // Validar campos antes de cancelar la edición general
+
+        function validarCancelarFormulario(id) {
+
+            const formulario = document.getElementById(id);
+
+            const camposObligatorios = formulario.querySelectorAll('[required]');
+
+            for (const campo of camposObligatorios) {
+
+                if (!campo.value.trim()) {
+
+                    alert('No puedes abandonar la edición con campos obligatorios vacíos. Por favor, completa la información.');
+
+                    campo.focus();
+
+                    return;
+
+                }
+
+            }
+
+            formulario.style.display = 'none';
+
+        }
+
     </script>
+
 </body>
 </html>
