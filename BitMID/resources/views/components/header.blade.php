@@ -1,30 +1,4 @@
-@props([
-    'pageCss' => null
-])
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Empresa TI</title>
-
-     <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-
-@if($pageCss)
-    <link rel="stylesheet" href="{{ asset($pageCss) }}">
-@endif
-
-    <x-recaptcha-scripts />
-    
-</head>
-
-<body>
-
-    <!-- BARRA DE NAVEGACIÓN -->
+<!-- BARRA DE NAVEGACIÓN -->
 <header>
     <nav class="navbar">
 

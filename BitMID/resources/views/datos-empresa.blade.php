@@ -1,140 +1,116 @@
+<x-layouts.auth titulo="Datos de la Empresa">
+    <x-slot:head>
+        <style>
+            .login-card {
+                width: 500px;
+            }
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Datos de la Empresa</title>
+            .subtitulo {
+                text-align: center;
+                color: #666;
+                margin-bottom: 25px;
+            }
 
-    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
+            .campo {
+                margin-bottom: 20px;
+            }
 
-    <style>
-        .login-card {
-            width: 500px;
-        }
+            .campo label {
+                display: block;
+                margin-bottom: 8px;
+                color: #172033;
+                font-weight: bold;
+            }
 
-        .subtitulo {
-            text-align: center;
-            color: #666;
-            margin-bottom: 25px;
-        }
+            .campo select,
+            .campo input {
+                width: 100%;
+                padding: 14px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                font-size: 15px;
+            }
 
-        .campo {
-            margin-bottom: 20px;
-        }
+            .campo input:focus,
+            .campo select:focus {
+                outline: none;
+                border-color: #FF991C;
+            }
 
-        .campo label {
-            display: block;
-            margin-bottom: 8px;
-            color: #172033;
-            font-weight: bold;
-        }
+            .oculto {
+                display: none;
+            }
+            .campos-fila {
+                display: flex;
+                gap: 15px;
+                align-items: flex-start;
+            }
 
-        .campo select,
-        .campo input {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 15px;
-        }
+            .campos-fila .campo {
+                flex: 1;
+                min-width: 0;
+            }
 
-        .campo input:focus,
-        .campo select:focus {
-            outline: none;
-            border-color: #FF991C;
-        }
+            .campos-fila .campo select {
+                width: 100%;
+            }
 
-        .oculto {
-            display: none;
-        }
-        .campos-fila {
-    display: flex;
-    gap: 15px;
-    align-items: flex-start;
-}
+            @media (max-width: 600px) {
+                .campos-fila {
+                    flex-direction: column;
+                    gap: 0;
+                }
 
-.campos-fila .campo {
-    flex: 1;
-    min-width: 0;
-}
+                .campos-fila .campo {
+                    width: 100%;
+                }
+            }
+        </style>
+    </x-slot:head>
 
-.campos-fila .campo select {
-    width: 100%;
-}
+    <x-auth-card :contenedor="false">
 
-@media (max-width: 600px) {
-    .campos-fila {
-        flex-direction: column;
-        gap: 0;
-    }
+        <h2>Datos de la Empresa</h2>
 
-    .campos-fila .campo {
-        width: 100%;
-    }
-}
-    </style>
-</head>
+        <p class="subtitulo">
+            Cuéntanos un poco más sobre tu empresa.
+        </p>
 
-<body>
+        <form action="{{ route('sesion.demo') }}" method="POST">
+            @csrf
+            <input type="hidden" name="flow" value="registro">
 
-<div class="login-card">
+            <div class="campos-fila">
 
-    <img src="{{ asset('images/BITMID2.png') }}" alt="BitMID" class="logo">
+                <x-campo-form label="Giro de la empresa" type="select" name="giro" id="giro">
+                    <option value="">Seleccione una opción</option>
+                    <option value="comercio">Comercio</option>
+                    <option value="servicios">Servicios</option>
+                    <option value="industrial">Manufactura</option>
+                </x-campo-form>
 
-    <h2>Datos de la Empresa</h2>
+                <x-campo-form label="Número de empleados" type="select" name="empleados" id="empleados" clase-campo="campo oculto" id-campo="campo-empleados">
+                    <option value="">Seleccione una opción</option>
+                    <option value="1-10">1 a 10</option>
+                    <option value="11-50">11 a 50</option>
+                    <option value="51-250">51 a 250</option>
+                    <option value="251+">Más de 250</option>
+                </x-campo-form>
 
-    <p class="subtitulo">
-        Cuéntanos un poco más sobre tu empresa.
-    </p>
+            </div>
 
-    <form action="{{ route('sesion.demo') }}" method="POST">
-    @csrf
-    <input type="hidden" name="flow" value="registro">
-
-        <div class="campos-fila">
-
-    <div class="campo">
-        <label for="giro">Giro de la empresa</label>
-
-        <select name="giro" id="giro" required>
-            <option value="">Seleccione una opción</option>
-            <option value="comercio">Comercio</option>
-            <option value="servicios">Servicios</option>
-            <option value="industrial">Manufactura</option>
-        </select>
-    </div>
-
-    <div class="campo oculto" id="campo-empleados">
-        <label for="empleados">Número de empleados</label>
-
-        <select id="empleados" name="empleados" required>
-            <option value="">Seleccione una opción</option>
-            <option value="1-10">1 a 10</option>
-            <option value="11-50">11 a 50</option>
-            <option value="51-250">51 a 250</option>
-            <option value="251+">Más de 250</option>
-        </select>
-    </div>
-
-</div>
-
-        <div class="campo oculto" id="campo-nombre">
-            <label for="empresa">Nombre de la empresa</label>
-
-            <input
+            <x-campo-form
+                label="Nombre de la empresa"
                 type="text"
-                id="empresa"
                 name="empresa"
-                maxlength="200"
+                id="empresa"
                 placeholder="Ejemplo: Panadería La Esperanza"
-                required>
-        </div>
+                clase-campo="campo oculto"
+                id-campo="campo-nombre"
+                maxlength="200"
+            />
 
-        <div class="campo oculto" id="campo-estado">
-            <label for="estado">Estado</label>
-
-            <select id="estado" name="estado" required>
+            <x-campo-form label="Estado" type="select" name="estado" id="estado" clase-campo="campo oculto" id-campo="campo-estado">
                 <option value="">Seleccione un estado</option>
                 <option>Aguascalientes</option>
                 <option>Baja California</option>
@@ -168,15 +144,9 @@
                 <option>Veracruz</option>
                 <option>Yucatán</option>
                 <option>Zacatecas</option>
-            </select>
-        </div>
+            </x-campo-form>
 
-        <div class="campo oculto" id="campo-administracion">
-            <label for="administracion">
-                ¿Cómo administras actualmente tu negocio?
-            </label>
-
-            <select id="administracion" name="administracion" required>
+            <x-campo-form label="¿Cómo administras actualmente tu negocio?" type="select" name="administracion" id="administracion" clase-campo="campo oculto" id-campo="campo-administracion">
                 <option value="">Seleccione una opción</option>
                 <option value="excel">Excel</option>
                 <option value="whatsapp">WhatsApp</option>
@@ -184,50 +154,47 @@
                 <option value="software">Software administrativo</option>
                 <option value="sistema-propio">Sistema propio</option>
                 <option value="otro">Otro</option>
-            </select>
-        </div>
+            </x-campo-form>
 
-        <button type="submit" id="btn-finalizar" style="display:none;">
-            Finalizar Registro
-        </button>
+            <button type="submit" id="btn-finalizar" style="display:none;">
+                Finalizar Registro
+            </button>
 
-    </form>
+        </form>
 
-</div>
+    </x-auth-card>
 
-<script>
+    <script>
 
-    document.getElementById('giro').addEventListener('change', function () {
-        if (this.value !== '') {
-            document.getElementById('campo-empleados').style.display = 'block';
-        }
-    });
+        document.getElementById('giro').addEventListener('change', function () {
+            if (this.value !== '') {
+                document.getElementById('campo-empleados').style.display = 'block';
+            }
+        });
 
-    document.getElementById('empleados').addEventListener('change', function () {
-        if (this.value !== '') {
-            document.getElementById('campo-nombre').style.display = 'block';
-        }
-    });
+        document.getElementById('empleados').addEventListener('change', function () {
+            if (this.value !== '') {
+                document.getElementById('campo-nombre').style.display = 'block';
+            }
+        });
 
-    document.getElementById('empresa').addEventListener('input', function () {
-        if (this.value.trim() !== '') {
-            document.getElementById('campo-estado').style.display = 'block';
-        }
-    });
+        document.getElementById('empresa').addEventListener('input', function () {
+            if (this.value.trim() !== '') {
+                document.getElementById('campo-estado').style.display = 'block';
+            }
+        });
 
-    document.getElementById('estado').addEventListener('change', function () {
-        if (this.value !== '') {
-            document.getElementById('campo-administracion').style.display = 'block';
-        }
-    });
+        document.getElementById('estado').addEventListener('change', function () {
+            if (this.value !== '') {
+                document.getElementById('campo-administracion').style.display = 'block';
+            }
+        });
 
-    document.getElementById('administracion').addEventListener('change', function () {
-        if (this.value !== '') {
-            document.getElementById('btn-finalizar').style.display = 'block';
-        }
-    });
+        document.getElementById('administracion').addEventListener('change', function () {
+            if (this.value !== '') {
+                document.getElementById('btn-finalizar').style.display = 'block';
+            }
+        });
 
-</script>
-
-</body>
-</html>
+    </script>
+</x-layouts.auth>
