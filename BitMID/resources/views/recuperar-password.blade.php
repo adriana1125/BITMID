@@ -1,18 +1,5 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recuperar Contraseña</title>
-
-    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
-</head>
-<body>
-
-<div class="login-container">
-
-    <div class="login-card">
-
+<x-layouts.auth titulo="Recuperar Contraseña">
+    <x-auth-card :logo="false">
         <h2>Recuperar contraseña</h2>
 
         <p>
@@ -28,15 +15,12 @@
         <form method="POST" action="{{ route('password.email') }}">
             @csrf
 
-            <div class="campo">
-                <label>Correo electrónico</label>
-
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="ejemplo@correo.com"
-                    required>
-            </div>
+            <x-campo-form
+                label="Correo electrónico"
+                type="email"
+                name="email"
+                placeholder="ejemplo@correo.com"
+            />
 
             <button type="submit">
                 Enviar enlace
@@ -47,9 +31,5 @@
             ← Regresar al inicio de sesión
         </a>
 
-    </div>
-
-</div>
-
-</body>
-</html>
+    </x-auth-card>
+</x-layouts.auth>

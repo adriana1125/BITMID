@@ -1,11 +1,17 @@
-<div class="login-container">
+@props(['logo' => true, 'contenedor' => true])
 
-    <div class="login-card">
+@if($contenedor)
+    <div class="login-container">
+@endif
 
+<div class="login-card">
+    @if($logo)
         <img src="{{ asset('images/BITMID2.png') }}" alt="BitMID" class="logo">
+    @endif
 
-        {{ $slot }}
-
-    </div>
-
+    {{ $slot }}
 </div>
+
+@if($contenedor)
+    </div>
+@endif

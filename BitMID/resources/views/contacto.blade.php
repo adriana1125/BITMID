@@ -1,5 +1,4 @@
-    <x-header page-css="css/estilos.css"/>
-    
+<x-layouts.sitio>
 
 <section
     class="hero"
@@ -27,6 +26,7 @@
             </div>
 </section>
 
-<x-contacto-form/>
+    <x-contacto-form />
 
-<x-footer/>
+    <x-footer />
+</x-layouts.sitio>

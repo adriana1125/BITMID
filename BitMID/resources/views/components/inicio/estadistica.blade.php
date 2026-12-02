@@ -1,0 +1,6 @@
+@props(['titulo', 'descripcion'])
+
+<div class="estadistica">
+    <h2>{{ $titulo }}</h2>
+    <p>{{ $descripcion }}</p>
+</div>
