@@ -1,6 +1,10 @@
 @props(['mostrarExito' => false])
 
-<div class="g-recaptcha campo" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+<div
+    class="g-recaptcha campo"
+    data-sitekey="{{ config('services.recaptcha.site_key') }}"
+    data-callback="habilitarBotonCaptcha"
+></div>
 
 @if($mostrarExito && session('success'))
     <p class="captcha-status" data-state="success" role="status">{{ session('success') }}</p>
@@ -13,3 +17,13 @@
 <button type="submit" class="captcha-submit" disabled aria-disabled="true">
     {{ $slot }}
 </button>
+
+<script>
+    function habilitarBotonCaptcha() {
+        const boton = document.querySelector('.captcha-submit');
+        if (boton) {
+            boton.disabled = false;
+            boton.removeAttribute('aria-disabled');
+        }
+    }
+</script>
