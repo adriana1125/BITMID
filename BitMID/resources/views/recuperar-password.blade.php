@@ -1,15 +1,17 @@
 <x-layouts.auth titulo="Recuperar Contraseña">
     <x-auth-card :logo="false">
-        <h2>Recuperar contraseña</h2>
+        <x-auth.titulo>
+            Recuperar contraseña
+        </x-auth.titulo>
 
-        <p>
-            Ingresa tu correo electrónico y te enviaremos instrucciones.
-        </p>
+        <x-auth.descripcion>
+            Ingresa tu correo electrónico y te enviaremos instrucciones
+        </x-auth.descripcion>
 
         @if(session('success'))
-            <div class="mensaje-exito">
+            <x-auth.mensaje>
                 {{ session('success') }}
-            </div>
+            </x-auth.mensaje>
         @endif
 
         <form method="POST" action="{{ route('password.email') }}">
@@ -22,9 +24,9 @@
                 placeholder="ejemplo@correo.com"
             />
 
-            <button type="submit">
+            <x-auth.boton type="submit">
                 Enviar enlace
-            </button>
+            </x-auth.boton>
         </form>
 
         <a href="{{ route('login') }}" class="volver">

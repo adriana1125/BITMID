@@ -1,8 +1,12 @@
 <x-layouts.auth titulo="Iniciar Sesión | BitMID" :recaptcha="true">
     <x-auth-card>
-        <h2>Bienvenido de nuevo</h2>
+        <x-auth.titulo>
+            Bienvenido de nuevo
+        </x-auth.titulo>
 
-        <p>Ingresa tus credenciales para acceder al sistema.</p>
+        <x-auth.descripcion>
+            Ingresa tus credenciales para acceder al sistema.
+        </x-auth.descripcion>
 
         <form action="{{ route('sesion.demo') }}" method="POST">
             @csrf
@@ -26,14 +30,14 @@
         </form>
 
         <div class="extra-links">
-            <a href="{{ route('password.request') }}">
-             ¿Olvidaste tu contraseña?
-            </a>
+            <x-auth.enlace-extra href="{{ route('password.request') }}">
+                ¿Olvidaste tu contraseña?
+            </x-auth.enlace-extra>
         </div>
 
-        <a href="/" class="volver">
+        <x-auth.volver href="/">
             ← Volver al sitio
-        </a>
+        </x-auth.volver>
 
     </x-auth-card>
 </x-layouts.auth>

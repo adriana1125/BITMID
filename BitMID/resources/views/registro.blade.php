@@ -1,11 +1,13 @@
 <x-layouts.auth titulo="Crear Cuenta | BitMID" :recaptcha="true">
     <x-auth-card>
 
-        <h2>Crear Cuenta</h2>
+       <x-auth.titulo>
+            Crear Cuenta
+       </x-auth.titulo>
 
-        <p>
+        <x-auth.descripcion>
             Crea tus credenciales para comenzar tu proceso de transformación digital.
-        </p>
+        </x-auth.descripcion>
 
         <form action="{{ route('registro.continuar') }}" method="POST">
             @csrf
@@ -35,17 +37,11 @@
 
         </form>
 
-        <div style="margin-top:20px; text-align:center;">
-
-            <p style="margin-bottom:10px;">
-                ¿Ya tienes una cuenta?
-            </p>
-
-            <a href="/login" class="volver">
-                Iniciar sesión
-            </a>
-
-        </div>
-
+        <x-auth.enlace
+            href="/login"
+            texto="¿Ya tienes una cuenta?"
+        >
+            Iniciar sesión
+        </x-auth.enlace>
     </x-auth-card>
 </x-layouts.auth>

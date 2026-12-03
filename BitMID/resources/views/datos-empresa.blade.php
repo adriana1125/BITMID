@@ -1,80 +1,17 @@
 <x-layouts.auth titulo="Datos de la Empresa">
     <x-slot:head>
-        <style>
-            .login-card {
-                width: 500px;
-            }
-
-            .subtitulo {
-                text-align: center;
-                color: #666;
-                margin-bottom: 25px;
-            }
-
-            .campo {
-                margin-bottom: 20px;
-            }
-
-            .campo label {
-                display: block;
-                margin-bottom: 8px;
-                color: #172033;
-                font-weight: bold;
-            }
-
-            .campo select,
-            .campo input {
-                width: 100%;
-                padding: 14px;
-                border: 1px solid #ddd;
-                border-radius: 8px;
-                font-size: 15px;
-            }
-
-            .campo input:focus,
-            .campo select:focus {
-                outline: none;
-                border-color: #FF991C;
-            }
-
-            .oculto {
-                display: none;
-            }
-            .campos-fila {
-                display: flex;
-                gap: 15px;
-                align-items: flex-start;
-            }
-
-            .campos-fila .campo {
-                flex: 1;
-                min-width: 0;
-            }
-
-            .campos-fila .campo select {
-                width: 100%;
-            }
-
-            @media (max-width: 600px) {
-                .campos-fila {
-                    flex-direction: column;
-                    gap: 0;
-                }
-
-                .campos-fila .campo {
-                    width: 100%;
-                }
-            }
-        </style>
+        <x-registro.estilos />
     </x-slot:head>
 
     <x-auth-card :contenedor="false">
 
-        <h2>Datos de la Empresa</h2>
+        <x-auth.titulo>
+            Datos de la Empresa
+        </x-auth.titulo>
 
-        <p class="subtitulo">
+        <x-auth.descripcion class="subtitulo">
             Cuéntanos un poco más sobre tu empresa.
-        </p>
+        </x-auth.descripcion>
 
         <form action="{{ route('sesion.demo') }}" method="POST">
             @csrf
@@ -156,45 +93,17 @@
                 <option value="otro">Otro</option>
             </x-campo-form>
 
-            <button type="submit" id="btn-finalizar" style="display:none;">
+            <x-auth.boton
+                type="submit"
+                id="btn-finalizar"
+                style="display:none;"
+            >
                 Finalizar Registro
-            </button>
-
+            </x-auth.boton>
         </form>
 
     </x-auth-card>
-
-    <script>
-
-        document.getElementById('giro').addEventListener('change', function () {
-            if (this.value !== '') {
-                document.getElementById('campo-empleados').style.display = 'block';
-            }
-        });
-
-        document.getElementById('empleados').addEventListener('change', function () {
-            if (this.value !== '') {
-                document.getElementById('campo-nombre').style.display = 'block';
-            }
-        });
-
-        document.getElementById('empresa').addEventListener('input', function () {
-            if (this.value.trim() !== '') {
-                document.getElementById('campo-estado').style.display = 'block';
-            }
-        });
-
-        document.getElementById('estado').addEventListener('change', function () {
-            if (this.value !== '') {
-                document.getElementById('campo-administracion').style.display = 'block';
-            }
-        });
-
-        document.getElementById('administracion').addEventListener('change', function () {
-            if (this.value !== '') {
-                document.getElementById('btn-finalizar').style.display = 'block';
-            }
-        });
-
-    </script>
+    
+    <x-registro.scripts />
+    
 </x-layouts.auth>

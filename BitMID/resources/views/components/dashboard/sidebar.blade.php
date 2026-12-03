@@ -1,6 +1,8 @@
 <aside class="sidebar">
 
-    <a href="/" class="logo-link">
+   <a href="/" class="logo-link">
+        <img src="{{ asset('images/BITMID2.png') }}" alt="BitMID" class="logo-dashboard">
+
         <h2>BitMID</h2>
     </a>
 
