@@ -36,7 +36,7 @@
                 rows="5"
             />
 
-            <x-captcha :mostrar-exito="true">Enviar mensaje</x-captcha>
+            <x-captcha accion="contacto" :mostrar-exito="true">Enviar mensaje</x-captcha>
 
         </form>
 

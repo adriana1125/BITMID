@@ -62,7 +62,8 @@ class ComponentesVistasTest extends TestCase
         $this->assertSame(0, $xpath->query('//section[@id="inicio-contacto"]//video')->length);
         $this->assertSame(1, $xpath->query('//form//textarea[@name="mensaje" and @rows="5" and @required]')->length);
         $this->assertSame(1, $xpath->query('//form//button[@class="captcha-submit" and @disabled]')->length);
-        $this->assertSame(1, $xpath->query('//form//div[contains(@class, "g-recaptcha")]')->length);
+        $this->assertSame(0, $xpath->query('//form//div[contains(@class, "g-recaptcha")]')->length);
+        $this->assertSame(1, $xpath->query('//form//input[@type="hidden" and @name="g-recaptcha-response" and @data-recaptcha-action="contacto" and @value=""]')->length);
         $this->assertSame(1, $xpath->query('//form//input[@name="_token"]')->length);
     }
 

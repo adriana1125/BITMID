@@ -25,7 +25,7 @@
                 placeholder="••••••••"
             />
 
-            <x-captcha>Iniciar sesión</x-captcha>
+            <x-captcha accion="login">Iniciar sesión</x-captcha>
 
         </form>
 

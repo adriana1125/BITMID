@@ -161,9 +161,9 @@ Route::post('/registro/continuar', function (Request $request) {
         'password' => ['required', 'string', 'confirmed'],
     ]);
 
-    if (!Recaptcha::verificar($request->input('g-recaptcha-response'), $request->ip())) {
+    if (!Recaptcha::verificar($request->input('g-recaptcha-response'), 'registro', $request->ip())) {
         return back()
-            ->withErrors(['captcha' => 'No se pudo validar el CAPTCHA. Inténtalo nuevamente.'])
+            ->withErrors(['captcha' => 'No se pudo completar la verificación de seguridad. Inténtalo nuevamente.'])
             ->withInput($request->except(['password', 'password_confirmation', 'g-recaptcha-response']));
     }
 
@@ -183,9 +183,9 @@ Route::post('/sesion-demo', function (Request $request) {
         }
 
         session()->forget('registro_captcha_validado');
-    } elseif (!Recaptcha::verificar($request->input('g-recaptcha-response'), $request->ip())) {
+    } elseif (!Recaptcha::verificar($request->input('g-recaptcha-response'), 'login', $request->ip())) {
         return back()
-            ->withErrors(['captcha' => 'No se pudo validar el CAPTCHA. Inténtalo nuevamente.'])
+            ->withErrors(['captcha' => 'No se pudo completar la verificación de seguridad. Inténtalo nuevamente.'])
             ->withInput($request->except(['password', 'g-recaptcha-response']));
     }
 
@@ -320,9 +320,9 @@ Route::post('/contacto', function (Request $request) {
         'mensaje' => ['required', 'string', 'max:3000'],
     ]);
 
-    if (!Recaptcha::verificar($request->input('g-recaptcha-response'), $request->ip())) {
+    if (!Recaptcha::verificar($request->input('g-recaptcha-response'), 'contacto', $request->ip())) {
         return back()
-            ->withErrors(['captcha' => 'No se pudo validar el CAPTCHA. Inténtalo nuevamente.'])
+            ->withErrors(['captcha' => 'No se pudo completar la verificación de seguridad. Inténtalo nuevamente.'])
             ->withInput($request->except('g-recaptcha-response'));
     }
 
