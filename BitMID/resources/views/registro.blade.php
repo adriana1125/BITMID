@@ -1,62 +1,47 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear Cuenta | BitMID</title>
-    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
+<x-layouts.auth titulo="Crear Cuenta | BitMID" :recaptcha="true">
+    <x-auth-card>
 
-</head>
-<body>
+       <x-auth.titulo>
+            Crear Cuenta
+       </x-auth.titulo>
 
-<x-auth-card>
-
-        <h2>Crear Cuenta</h2>
-
-        <p>
+        <x-auth.descripcion>
             Crea tus credenciales para comenzar tu proceso de transformación digital.
-        </p>
+        </x-auth.descripcion>
 
-        <form action="/datos-empresa" method="GET">
+        <form action="{{ route('registro.continuar') }}" method="POST">
+            @csrf
 
             <x-campo-form
-            label="Correo electrónico"
-            type="email"
-            placeholder="ejemplo@empresa.com"
-        />
+                label="Correo electrónico"
+                type="email"
+                name="correo"
+                placeholder="ejemplo@empresa.com"
+            />
 
-        <x-campo-form
-            label="Contraseña"
-            type="password"
-            placeholder="••••••••"
-        />
+            <x-campo-form
+                label="Contraseña"
+                type="password"
+                name="password"
+                placeholder="••••••••"
+            />
 
-        <x-campo-form
-            label="Confirmar contraseña"
-            type="password"
-            placeholder="••••••••"
-        />
+            <x-campo-form
+                label="Confirmar contraseña"
+                type="password"
+                name="password_confirmation"
+                placeholder="••••••••"
+            />
 
-        <button type="submit">
-            Registrarme
-        </button>
+            <x-captcha>Registrarme</x-captcha>
 
-    </form>
+        </form>
 
-  
-
-        <div style="margin-top:20px; text-align:center;">
-
-            <p style="margin-bottom:10px;">
-                ¿Ya tienes una cuenta?
-            </p>
-
-            <a href="/login" class="volver">
-                Iniciar sesión
-            </a>
-
-        </div>
-</x-auth-card>
-
-</body>
-</html>
+        <x-auth.enlace
+            href="/login"
+            texto="¿Ya tienes una cuenta?"
+        >
+            Iniciar sesión
+        </x-auth.enlace>
+    </x-auth-card>
+</x-layouts.auth>

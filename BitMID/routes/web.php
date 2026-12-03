@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+use App\Support\Recaptcha;
 use Illuminate\Support\Facades\DB;
 
 // Obtener los servicios de BitMID
@@ -104,19 +106,54 @@ Route::get('/tamano-empresa', function () {
 });
 
 Route::get('/datos-empresa', function () {
+    if (!session('registro_captcha_validado')) {
+        return redirect()->route('registro');
+    }
+
     return view('datos-empresa');
 });
 
+// Validar CAPTCHA y datos antes de avanzar al formulario de empresa.
+Route::post('/registro/continuar', function (Request $request) {
 
-// ========================================
-// SESIÓN DE DEMOSTRACIÓN
-// ========================================
+    $request->validate([
+        'correo' => ['required', 'email'],
+        'password' => ['required', 'string', 'confirmed'],
+    ]);
 
-Route::post('/sesion-demo', function () {
+    if (!Recaptcha::verificar($request->input('g-recaptcha-response'), $request->ip())) {
+        return back()
+            ->withErrors(['captcha' => 'No se pudo validar el CAPTCHA. Inténtalo nuevamente.'])
+            ->withInput($request->except(['password', 'password_confirmation', 'g-recaptcha-response']));
+    }
+
+    session(['registro_captcha_validado' => true]);
+
+    return redirect('/datos-empresa');
+
+})->name('registro.continuar');
+
+// Finalizar registro o iniciar sesión.
+Route::post('/sesion-demo', function (Request $request) {
+
+    if ($request->input('flow') === 'registro') {
+        if (!session('registro_captcha_validado')) {
+            return redirect()->route('registro')
+                ->withErrors(['captcha' => 'Primero debes completar la verificación CAPTCHA.']);
+        }
+
+        session()->forget('registro_captcha_validado');
+    } elseif (!Recaptcha::verificar($request->input('g-recaptcha-response'), $request->ip())) {
+        return back()
+            ->withErrors(['captcha' => 'No se pudo validar el CAPTCHA. Inténtalo nuevamente.'])
+            ->withInput($request->except(['password', 'g-recaptcha-response']));
+    }
 
     session(['usuario_demo' => true]);
+    $request->session()->regenerate();
 
-    return redirect()->route('servicios');
+    return redirect()->route('perfil');
+
 
 })->name('sesion.demo');
 
@@ -163,7 +200,6 @@ Route::post('/perfil/actualizar-general', function (\Illuminate\Http\Request $re
         'giro' => 'required|string|max:100',
         'empleados' => 'required|string|max:100',
         'estado' => 'required|string|max:100',
-        'municipio' => 'required|string|max:100',
     ]);
 
     session(['empresa_general' => $datos]);
@@ -235,20 +271,38 @@ Route::get('/contacto', function () {
     return view('contacto');
 })->name('contacto');
 
+Route::post('/contacto', function (Request $request) {
 
-// ========================================
-// CATÁLOGO DE SERVICIOS
-// ========================================
+    $request->validate([
+        'nombre' => ['required', 'string', 'max:120'],
+        'correo' => ['required', 'email', 'max:255'],
+        'mensaje' => ['required', 'string', 'max:3000'],
+    ]);
 
-Route::get('/servicios', function () {
-
-    if (!session()->has('usuario_demo')) {
-        return redirect()->route('login');
+    if (!Recaptcha::verificar($request->input('g-recaptcha-response'), $request->ip())) {
+        return back()
+            ->withErrors(['captcha' => 'No se pudo validar el CAPTCHA. Inténtalo nuevamente.'])
+            ->withInput($request->except('g-recaptcha-response'));
     }
+
+    // El proyecto aún no tiene configurado un servicio de correo o almacenamiento
+    // para recibir solicitudes; aquí se confirma únicamente la validación CAPTCHA.
+    return back()->with('success', 'CAPTCHA verificado correctamente. El envío de mensajes aún no está conectado.');
+
+})->name('contacto.enviar');
+
+// Catálogo de servicios
+Route::get('/servicios', function () {
 
     $servicios = obtenerServicios();
 
-    return view('servicios', compact('servicios'));
+    // Si el usuario inició sesión
+    if (session()->has('usuario_demo')) {
+        return view('servicios', compact('servicios'));
+    }
+
+    // Si es visitante, mostrar los servicios de la página pública
+    return redirect()->to(route('inicio') . '#servicios');
 
 })->name('servicios');
 

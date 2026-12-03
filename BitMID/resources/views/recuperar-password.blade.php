@@ -1,55 +1,37 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recuperar Contraseña</title>
+<x-layouts.auth titulo="Recuperar Contraseña">
+    <x-auth-card :logo="false">
+        <x-auth.titulo>
+            Recuperar contraseña
+        </x-auth.titulo>
 
-    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
-</head>
-<body>
-
-<div class="login-container">
-
-    <div class="login-card">
-
-        <h2>Recuperar contraseña</h2>
-
-        <p>
-            Ingresa tu correo electrónico y te enviaremos instrucciones.
-        </p>
+        <x-auth.descripcion>
+            Ingresa tu correo electrónico y te enviaremos instrucciones
+        </x-auth.descripcion>
 
         @if(session('success'))
-            <div class="mensaje-exito">
+            <x-auth.mensaje>
                 {{ session('success') }}
-            </div>
+            </x-auth.mensaje>
         @endif
 
         <form method="POST" action="{{ route('password.email') }}">
             @csrf
 
-            <div class="campo">
-                <label>Correo electrónico</label>
+            <x-campo-form
+                label="Correo electrónico"
+                type="email"
+                name="email"
+                placeholder="ejemplo@correo.com"
+            />
 
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="ejemplo@correo.com"
-                    required>
-            </div>
-
-            <button type="submit">
+            <x-auth.boton type="submit">
                 Enviar enlace
-            </button>
+            </x-auth.boton>
         </form>
 
         <a href="{{ route('login') }}" class="volver">
             ← Regresar al inicio de sesión
         </a>
 
-    </div>
-
-</div>
-
-</body>
-</html>
+    </x-auth-card>
+</x-layouts.auth>

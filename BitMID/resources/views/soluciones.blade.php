@@ -1,12 +1,11 @@
-<x-header page-css="css/estilos.css"/>
-
-<x-hero-video
-    id="inicio"
-    video="images/soluciones_bitmid.mp4"
-    titulo="Soluciones que ofrecemos"
-    descripcion="Gestion, infraestructura y desarrollo de software para tu empresa."
-    color-texto="white"
-/>
+<x-layouts.sitio>
+    <x-hero-video
+        id="inicio"
+        video="images/soluciones_bitmid.mp4"
+        titulo='Soluciones que ofrecemos'
+        descripcion="Gestion, infraestructura y desarrollo de software para tu empresa."
+        color-texto="white"
+    />
 
 @foreach ($secciones as $index => $seccion)
 
@@ -29,4 +28,5 @@
 
 @endforeach
 
-<x-footer/>
+    <x-footer/>
+</x-layouts.sitio>

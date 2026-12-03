@@ -1,64 +1,43 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión | BitMID</title>
+<x-layouts.auth titulo="Iniciar Sesión | BitMID" :recaptcha="true">
+    <x-auth-card>
+        <x-auth.titulo>
+            Bienvenido de nuevo
+        </x-auth.titulo>
 
-    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
-</head>
-<body>
-
-<div class="login-container">
-
-    <div class="login-card">
-
-        <img src="{{ asset('images/BITMID2.png') }}" alt="BitMID" class="logo">
-
-        <h2>Bienvenido de nuevo</h2>
-
-        <p>Ingresa tus credenciales para acceder al sistema.</p>
+        <x-auth.descripcion>
+            Ingresa tus credenciales para acceder al sistema.
+        </x-auth.descripcion>
 
         <form action="{{ route('sesion.demo') }}" method="POST">
             @csrf
 
-            <div class="campo">
-                <label>Correo electrónico</label>
-                <input
-                    type="email"
-                    name="correo"
-                    placeholder="ejemplo@bitmid.com"
-                    required>
-            </div>
+            <x-campo-form
+                label="Correo electrónico"
+                type="email"
+                name="correo"
+                placeholder="ejemplo@bitmid.com"
+            />
 
-            <div class="campo">
-                <label>Contraseña</label>
-                <input
-                    type="password"
-                    name="password"
-                    placeholder="••••••••"
-                    required>
-            </div>
+            <x-campo-form
+                label="Contraseña"
+                type="password"
+                name="password"
+                placeholder="••••••••"
+            />
 
-            <button type="submit">
-                Iniciar sesión
-            </button>
+            <x-captcha>Iniciar sesión</x-captcha>
 
         </form>
 
         <div class="extra-links">
-            <a href="{{ route('password.request') }}">
-             ¿Olvidaste tu contraseña?
-            </a>
+            <x-auth.enlace-extra href="{{ route('password.request') }}">
+                ¿Olvidaste tu contraseña?
+            </x-auth.enlace-extra>
         </div>
 
-        <a href="/" class="volver">
+        <x-auth.volver href="/">
             ← Volver al sitio
-        </a>
+        </x-auth.volver>
 
-    </div>
-
-</div>
-
-</body>
-</html>
+    </x-auth-card>
+</x-layouts.auth>
