@@ -33,7 +33,7 @@
                 placeholder="••••••••"
             />
 
-            <x-captcha>Registrarme</x-captcha>
+            <x-captcha accion="registro">Registrarme</x-captcha>
 
         </form>
 
