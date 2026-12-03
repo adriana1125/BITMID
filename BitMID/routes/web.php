@@ -6,39 +6,54 @@ use App\Support\Recaptcha;
 use Illuminate\Support\Facades\DB;
 
 // Obtener los servicios de BitMID
+
+
 function obtenerServicios()
 {
-    return [
-        [
-            'icono' => '💻',
-            'nombre' => 'Desarrollo de software',
-            'descripcion' => 'Creamos sistemas personalizados para mejorar los procesos de tu empresa.',
-            'detalle' => 'Desarrollamos soluciones de software adaptadas a las necesidades de cada empresa. Creamos sistemas que permiten automatizar actividades, organizar información y optimizar los procesos de trabajo. Nuestro objetivo es facilitar las operaciones de tu negocio mediante herramientas tecnológicas funcionales y personalizadas.',
-            'ruta' => '/servicios/desarrollo-software'
-        ],
-        [
-            'icono' => '🌐',
-            'nombre' => 'Soluciones web',
-            'descripcion' => 'Diseñamos páginas y aplicaciones web modernas, rápidas y adaptables.',
-            'detalle' => 'Diseñamos y desarrollamos páginas web y aplicaciones modernas, intuitivas y adaptables a diferentes dispositivos. Creamos espacios digitales que permiten presentar tu empresa, ofrecer servicios y mejorar la comunicación con tus clientes.',
-            'ruta' => '/servicios/soluciones-web'
-        ],
-        [
-            'icono' => '⚙️',
-            'nombre' => 'Soporte tecnológico',
-            'descripcion' => 'Te ayudamos a mantener y mejorar la infraestructura tecnológica.',
-            'detalle' => 'Brindamos acompañamiento para mantener los equipos, sistemas y herramientas tecnológicas de tu empresa en buen funcionamiento. Identificamos problemas, ofrecemos asistencia técnica y proponemos mejoras para reducir interrupciones y facilitar el trabajo diario.',
-            'ruta' => '/servicios/soporte-tecnologico'
-        ],
-        [
-            'icono' => '🔒',
-            'nombre' => 'Ciberseguridad',
-            'descripcion' => 'Protegemos la información y los sistemas de tu empresa.',
-            'detalle' => 'Ayudamos a proteger los sistemas y la información de tu empresa frente a riesgos digitales. Identificamos posibles vulnerabilidades, proponemos medidas de prevención y promovemos buenas prácticas para mantener seguros los datos y recursos tecnológicos.',
-            'ruta' => '/servicios/ciberseguridad'
-        ]
-    ];
+    $secciones = DB::table('cat_secciones')
+        ->join(
+            'cat_contenido',
+            'cat_secciones.id',
+            '=',
+            'cat_contenido.id_seccion'
+        )
+        ->join(
+            'cat_vinculos',
+            'cat_secciones.id',
+            '=',
+            'cat_vinculos.id_seccion'
+        )
+        ->where('cat_secciones.status', 1)
+        ->where('cat_secciones.tipo', 'servicio')
+        ->where('cat_vinculos.status', 1)
+        ->select(
+            'cat_secciones.id',
+            'cat_secciones.nombre_seccion',
+            'cat_contenido.contenido',
+            'cat_vinculos.url'
+        )
+        ->get();
+
+    $servicios = [];
+
+    foreach ($secciones as $seccion) {
+
+        $contenido = json_decode($seccion->contenido, true);
+
+        $servicios[] = [
+            'id' => $seccion->id,
+            'nombre' => $seccion->nombre_seccion,
+            'titulo' => $contenido['titulo'] ?? '',
+            'descripcion' => $contenido['descripcion'] ?? '',
+            'detalle' => $contenido['descripcion'] ?? '',
+            'imagen' => $seccion->url,
+        ];
+    }
+
+    return $servicios;
 }
+
+
 
 
 // ========================================
@@ -49,7 +64,32 @@ Route::get('/', function () {
 
     $servicios = obtenerServicios();
 
-    return view('inicio', compact('servicios'));
+    $seccionHero = DB::table('cat_secciones')
+        ->join('cat_contenido', 'cat_secciones.id', '=', 'cat_contenido.id_seccion')
+        ->join('cat_vinculos', 'cat_secciones.id', '=', 'cat_vinculos.id_seccion')
+        ->where('cat_secciones.tipo', 'hero_inicio')
+        ->where('cat_secciones.status', 1)
+        ->where('cat_vinculos.status', 1)
+        ->select(
+            'cat_contenido.contenido',
+            'cat_vinculos.url'
+        )
+        ->first();
+
+    $hero = null;
+
+    if ($seccionHero) {
+        $contenido = json_decode($seccionHero->contenido, true);
+
+        $hero = [
+            'titulo' => $contenido['titulo'] ?? '',
+            'descripcion' => $contenido['descripcion'] ?? '',
+            'colorTexto' => $contenido['colorTexto'] ?? '#172033',
+            'video' => $seccionHero->url,
+        ];
+    }
+
+    return view('inicio', compact('servicios', 'hero'));
 
 })->name('inicio');
 
@@ -240,6 +280,7 @@ Route::get('/soluciones', function () {
         ->join('cat_contenido', 'cat_secciones.id', '=', 'cat_contenido.id_seccion')
         ->join('cat_vinculos', 'cat_secciones.id', '=', 'cat_vinculos.id_seccion')
         ->where('cat_secciones.status', 1)
+        ->where('cat_secciones.tipo', 'servicio')
         ->where('cat_vinculos.status', 1)
         ->select(
             'cat_secciones.id',
@@ -333,5 +374,45 @@ Route::get('/servicios/ciberseguridad', function () {
 // ========================================
 
 Route::get('/nosotros', function () {
-    return view('nosotros');
+
+    $integrantes = DB::table('cat_secciones')
+        ->join(
+            'cat_contenido',
+            'cat_secciones.id',
+            '=',
+            'cat_contenido.id_seccion'
+        )
+        ->join(
+            'cat_vinculos',
+            'cat_secciones.id',
+            '=',
+            'cat_vinculos.id_seccion'
+        )
+        ->where('cat_secciones.tipo', 'integrante')
+        ->where('cat_secciones.status', 1)
+        ->where('cat_vinculos.status', 1)
+        ->select(
+            'cat_secciones.id',
+            'cat_secciones.nombre_seccion',
+            'cat_contenido.contenido',
+            'cat_vinculos.url'
+        )
+        ->get();
+
+    foreach ($integrantes as $integrante) {
+
+        $contenido = json_decode($integrante->contenido, true);
+
+        $integrante->nombre = $contenido['nombre']
+            ?? $integrante->nombre_seccion;
+
+        $integrante->etiqueta = $contenido['etiqueta'] ?? 'LATI';
+
+        $integrante->descripcion = $contenido['descripcion'] ?? '';
+
+        $integrante->imagen = $integrante->url;
+    }
+
+    return view('nosotros', compact('integrantes'));
+
 })->name('nosotros');

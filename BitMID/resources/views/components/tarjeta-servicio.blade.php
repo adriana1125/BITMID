@@ -1,16 +1,34 @@
+
 @props(['servicio', 'registrado' => false])
 
 <div class="tarjeta">
-    <div class="icono">{{ $servicio['icono'] }}</div>
-    <h3>{{ $servicio['nombre'] }}</h3>
+
+    <img
+        src="{{ asset($servicio['imagen']) }}"
+        alt="{{ $servicio['nombre'] }}"
+        class="imagen-servicio"
+    >
+
+    <h3>{{ $servicio['titulo'] }}</h3>
+
+    <p>{{ $servicio['descripcion'] }}</p>
 
     @if($registrado)
-        <a href="{{ $servicio['ruta'] }}" class="servicio-boton">
+        <a
+            href="{{ $servicio['ruta'] }}"
+            class="servicio-boton"
+        >
             Comenzar a trabajar <span>→</span>
         </a>
     @else
-        <button type="button" class="servicio-boton" data-titulo="{{ $servicio['nombre'] }}" data-descripcion="{{ $servicio['detalle'] }}">
+        <button
+            type="button"
+            class="servicio-boton"
+            data-titulo="{{ $servicio['titulo'] }}"
+            data-descripcion="{{ $servicio['detalle'] }}"
+        >
             Conocer más <span>→</span>
         </button>
     @endif
+
 </div>
