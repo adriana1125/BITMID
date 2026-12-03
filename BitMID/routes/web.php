@@ -3,57 +3,110 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Support\Recaptcha;
+use Illuminate\Support\Facades\DB;
 
 // Obtener los servicios de BitMID
+
+
 function obtenerServicios()
 {
-    return [
-        [
-            'icono' => '💻',
-            'nombre' => 'Desarrollo de software',
-            'descripcion' => 'Creamos sistemas personalizados para mejorar los procesos de tu empresa.',
-            'detalle' => 'Desarrollamos soluciones de software adaptadas a las necesidades de cada empresa. Creamos sistemas que permiten automatizar actividades, organizar información y optimizar los procesos de trabajo. Nuestro objetivo es facilitar las operaciones de tu negocio mediante herramientas tecnológicas funcionales y personalizadas.',
-            'ruta' => '/servicios/desarrollo-software'
-        ],
-        [
-            'icono' => '🌐',
-            'nombre' => 'Soluciones web',
-            'descripcion' => 'Diseñamos páginas y aplicaciones web modernas, rápidas y adaptables.',
-            'detalle' => 'Diseñamos y desarrollamos páginas web y aplicaciones modernas, intuitivas y adaptables a diferentes dispositivos. Creamos espacios digitales que permiten presentar tu empresa, ofrecer servicios y mejorar la comunicación con tus clientes.',
-            'ruta' => '/servicios/soluciones-web'
-        ],
-        [
-            'icono' => '⚙️',
-            'nombre' => 'Soporte tecnológico',
-            'descripcion' => 'Te ayudamos a mantener y mejorar la infraestructura tecnológica.',
-            'detalle' => 'Brindamos acompañamiento para mantener los equipos, sistemas y herramientas tecnológicas de tu empresa en buen funcionamiento. Identificamos problemas, ofrecemos asistencia técnica y proponemos mejoras para reducir interrupciones y facilitar el trabajo diario.',
-            'ruta' => '/servicios/soporte-tecnologico'
-        ],
-        [
-            'icono' => '🔒',
-            'nombre' => 'Ciberseguridad',
-            'descripcion' => 'Protegemos la información y los sistemas de tu empresa.',
-            'detalle' => 'Ayudamos a proteger los sistemas y la información de tu empresa frente a riesgos digitales. Identificamos posibles vulnerabilidades, proponemos medidas de prevención y promovemos buenas prácticas para mantener seguros los datos y recursos tecnológicos.',
-            'ruta' => '/servicios/ciberseguridad'
-        ]
-    ];
+    $secciones = DB::table('cat_secciones')
+        ->join(
+            'cat_contenido',
+            'cat_secciones.id',
+            '=',
+            'cat_contenido.id_seccion'
+        )
+        ->join(
+            'cat_vinculos',
+            'cat_secciones.id',
+            '=',
+            'cat_vinculos.id_seccion'
+        )
+        ->where('cat_secciones.status', 1)
+        ->where('cat_secciones.tipo', 'servicio')
+        ->where('cat_vinculos.status', 1)
+        ->select(
+            'cat_secciones.id',
+            'cat_secciones.nombre_seccion',
+            'cat_contenido.contenido',
+            'cat_vinculos.url'
+        )
+        ->get();
+
+    $servicios = [];
+
+    foreach ($secciones as $seccion) {
+
+        $contenido = json_decode($seccion->contenido, true);
+
+        $servicios[] = [
+            'id' => $seccion->id,
+            'nombre' => $seccion->nombre_seccion,
+            'titulo' => $contenido['titulo'] ?? '',
+            'descripcion' => $contenido['descripcion'] ?? '',
+            'detalle' => $contenido['descripcion'] ?? '',
+            'imagen' => $seccion->url,
+        ];
+    }
+
+    return $servicios;
 }
 
-// Página de inicio
+
+
+
+// ========================================
+// PÁGINA DE INICIO
+// ========================================
+
 Route::get('/', function () {
 
     $servicios = obtenerServicios();
 
-    return view('inicio', compact('servicios'));
+    $seccionHero = DB::table('cat_secciones')
+        ->join('cat_contenido', 'cat_secciones.id', '=', 'cat_contenido.id_seccion')
+        ->join('cat_vinculos', 'cat_secciones.id', '=', 'cat_vinculos.id_seccion')
+        ->where('cat_secciones.tipo', 'hero_inicio')
+        ->where('cat_secciones.status', 1)
+        ->where('cat_vinculos.status', 1)
+        ->select(
+            'cat_contenido.contenido',
+            'cat_vinculos.url'
+        )
+        ->first();
+
+    $hero = null;
+
+    if ($seccionHero) {
+        $contenido = json_decode($seccionHero->contenido, true);
+
+        $hero = [
+            'titulo' => $contenido['titulo'] ?? '',
+            'descripcion' => $contenido['descripcion'] ?? '',
+            'colorTexto' => $contenido['colorTexto'] ?? '#172033',
+            'video' => $seccionHero->url,
+        ];
+    }
+
+    return view('inicio', compact('servicios', 'hero'));
 
 })->name('inicio');
 
-// Inicio de sesión
+
+// ========================================
+// INICIO DE SESIÓN
+// ========================================
+
 Route::get('/login', function () {
     return view('login');
 })->name('login');
 
-// Recuperar contraseña
+
+// ========================================
+// RECUPERAR CONTRASEÑA
+// ========================================
+
 Route::get('/recuperar-password', function () {
     return view('recuperar-password');
 })->name('password.request');
@@ -62,12 +115,20 @@ Route::post('/recuperar-password', function () {
     return back()->with('success', 'Se ha enviado un enlace de recuperación.');
 })->name('password.email');
 
-// Dashboard consultor
+
+// ========================================
+// DASHBOARD CONSULTOR
+// ========================================
+
 Route::get('/dashboard-consultor', function () {
     return view('dashboard-consultor');
 });
 
-// Registro
+
+// ========================================
+// REGISTRO
+// ========================================
+
 Route::get('/registro', function () {
     return view('registro');
 })->name('registro');
@@ -133,18 +194,29 @@ Route::post('/sesion-demo', function (Request $request) {
 
     return redirect()->route('perfil');
 
+
 })->name('sesion.demo');
 
-// Cerrar sesión
+
+// ========================================
+// CERRAR SESIÓN
+// ========================================
+
 Route::post('/cerrar-sesion', function () {
+
     session()->forget('usuario_demo');
 
     request()->session()->regenerateToken();
 
     return redirect()->route('inicio');
+
 })->name('cerrar.sesion');
 
-// Perfil de empresa
+
+// ========================================
+// PERFIL DE EMPRESA
+// ========================================
+
 Route::get('/perfil', function () {
 
     if (!session()->has('usuario_demo')) {
@@ -155,12 +227,11 @@ Route::get('/perfil', function () {
 
 })->name('perfil');
 
-// Soluciones
-Route::get('/soluciones', function () {
-    return view('soluciones');
-})->name('soluciones');
 
-// Actualizar información general
+// ========================================
+// ACTUALIZAR INFORMACIÓN GENERAL
+// ========================================
+
 Route::post('/perfil/actualizar-general', function (\Illuminate\Http\Request $request) {
 
     $datos = $request->validate([
@@ -173,11 +244,16 @@ Route::post('/perfil/actualizar-general', function (\Illuminate\Http\Request $re
 
     session(['empresa_general' => $datos]);
 
-    return redirect()->route('perfil')->with('success', 'Información general actualizada correctamente.');
+    return redirect()->route('perfil')
+        ->with('success', 'Información general actualizada correctamente.');
 
 })->name('perfil.actualizar.general');
 
-// Actualizar información complementaria
+
+// ========================================
+// ACTUALIZAR INFORMACIÓN COMPLEMENTARIA
+// ========================================
+
 Route::post('/perfil/actualizar-complementaria', function (\Illuminate\Http\Request $request) {
 
     $datos = $request->validate([
@@ -188,11 +264,50 @@ Route::post('/perfil/actualizar-complementaria', function (\Illuminate\Http\Requ
 
     session(['empresa_complementaria' => $datos]);
 
-    return redirect()->route('perfil')->with('success', 'Información complementaria actualizada correctamente.');
+    return redirect()->route('perfil')
+        ->with('success', 'Información complementaria actualizada correctamente.');
 
 })->name('perfil.actualizar.complementaria');
 
-// Contacto
+
+// ========================================
+// SOLUCIONES (CONECTADA A LA BASE DE DATOS)
+// ========================================
+
+Route::get('/soluciones', function () {
+
+    $secciones = DB::table('cat_secciones')
+        ->join('cat_contenido', 'cat_secciones.id', '=', 'cat_contenido.id_seccion')
+        ->join('cat_vinculos', 'cat_secciones.id', '=', 'cat_vinculos.id_seccion')
+        ->where('cat_secciones.status', 1)
+        ->where('cat_secciones.tipo', 'servicio')
+        ->where('cat_vinculos.status', 1)
+        ->select(
+            'cat_secciones.id',
+            'cat_secciones.nombre_seccion',
+            'cat_contenido.contenido',
+            'cat_vinculos.url'
+        )
+        ->get();
+
+    foreach ($secciones as $seccion) {
+
+        $contenido = json_decode($seccion->contenido, true);
+
+        $seccion->titulo = $contenido['titulo'] ?? '';
+        $seccion->descripcion = $contenido['descripcion'] ?? '';
+
+    }
+
+    return view('soluciones', compact('secciones'));
+
+})->name('soluciones');
+
+
+// ========================================
+// CONTACTO
+// ========================================
+
 Route::get('/contacto', function () {
     return view('contacto');
 })->name('contacto');
@@ -232,7 +347,11 @@ Route::get('/servicios', function () {
 
 })->name('servicios');
 
-// Formularios individuales de servicios
+
+// ========================================
+// FORMULARIOS INDIVIDUALES DE SERVICIOS
+// ========================================
+
 Route::get('/servicios/desarrollo-software', function () {
     return view('servicios.desarrollo-software');
 });
@@ -249,7 +368,51 @@ Route::get('/servicios/ciberseguridad', function () {
     return view('servicios.ciberseguridad');
 });
 
-// Nosotros
+
+// ========================================
+// NOSOTROS
+// ========================================
+
 Route::get('/nosotros', function () {
-    return view('nosotros');
+
+    $integrantes = DB::table('cat_secciones')
+        ->join(
+            'cat_contenido',
+            'cat_secciones.id',
+            '=',
+            'cat_contenido.id_seccion'
+        )
+        ->join(
+            'cat_vinculos',
+            'cat_secciones.id',
+            '=',
+            'cat_vinculos.id_seccion'
+        )
+        ->where('cat_secciones.tipo', 'integrante')
+        ->where('cat_secciones.status', 1)
+        ->where('cat_vinculos.status', 1)
+        ->select(
+            'cat_secciones.id',
+            'cat_secciones.nombre_seccion',
+            'cat_contenido.contenido',
+            'cat_vinculos.url'
+        )
+        ->get();
+
+    foreach ($integrantes as $integrante) {
+
+        $contenido = json_decode($integrante->contenido, true);
+
+        $integrante->nombre = $contenido['nombre']
+            ?? $integrante->nombre_seccion;
+
+        $integrante->etiqueta = $contenido['etiqueta'] ?? 'LATI';
+
+        $integrante->descripcion = $contenido['descripcion'] ?? '';
+
+        $integrante->imagen = $integrante->url;
+    }
+
+    return view('nosotros', compact('integrantes'));
+
 })->name('nosotros');

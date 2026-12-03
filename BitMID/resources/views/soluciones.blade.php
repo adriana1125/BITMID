@@ -7,49 +7,26 @@
         color-texto="white"
     />
 
-    <x-servicio
-        clase="nosotros"
-        id="software"
-        imagen="images/software.jpg"
-        etiqueta="Desarrollo de software"
-        span-class="etiqueta"
-        titulo="Programas a la medida de tu empresa"
-        descripcion="Creamos soluciones de software personalizadas para optimizar los procesos de tu empresa, mejorando la eficiencia y productividad."
-        :invertido="false"
-    />
+@foreach ($secciones as $index => $seccion)
 
     <x-servicio
-        clase="servicios"
-        id="web"
-        imagen="images/web.jpg"
-        etiqueta="Soluciones web"
-        span-class="sub-servicios"
-        titulo="Sitios web y aplicaciones web para tu negocio"
-        descripcion="Diseñamos y desarrollamos sitios web y aplicaciones web modernas, rápidas y adaptables a las necesidades de tu negocio."
-        :invertido="true"
+        clase="{{ in_array($seccion->id, [1, 4]) ? 'nosotros' : 'servicios' }}"
+        id="{{ match($seccion->id) {
+            1 => 'software',
+            2 => 'web',
+            3 => 'soporte',
+            4 => 'ciberseguridad',
+            default => 'seccion-' . $seccion->id
+        } }}"
+        imagen="{{ $seccion->url }}"
+        etiqueta="{{ $seccion->nombre_seccion }}"
+        spanClass="{{ in_array($seccion->id, [1, 4]) ? 'etiqueta' : 'sub-servicios' }}"
+        titulo="{{ $seccion->titulo }}"
+        descripcion="{{ $seccion->descripcion }}"
+        :invertido="$index % 2 !== 0"
     />
 
-    <x-servicio
-        clase="servicios"
-        id="soporte"
-        imagen="images/soporte.jpg"
-        etiqueta="Soporte tecnológico"
-        span-class="sub-servicios"
-        titulo="Soporte tecnológico para tu empresa"
-        descripcion="Ofrecemos mantenimiento y soporte técnico para garantizar el correcto funcionamiento de tus sistemas y aplicaciones."
-        :invertido="false"
-    />
-
-    <x-servicio
-        clase="nosotros"
-        id="ciberseguridad"
-        imagen="images/ciberseguridad.jpg"
-        etiqueta="Ciberseguridad"
-        span-class="etiqueta"
-        titulo="Protección de tus datos y sistemas"
-        descripcion="Implementamos estrategias de ciberseguridad para proteger tus datos y sistemas contra amenazas y ataques."
-        :invertido="true"
-    />
+@endforeach
 
     <x-footer/>
 </x-layouts.sitio>

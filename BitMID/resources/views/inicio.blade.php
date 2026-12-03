@@ -1,13 +1,13 @@
 <x-layouts.sitio>
+@if($hero)
     <x-hero-video
         id="inicio"
-        video="images/bitmid.mp4"
-        titulo='Soluciones tecnológicas
-            que conectan tu empresa'
-        descripcion="Gestiona ventas, clientes, inventario y proyectos
-            desde un solo panel inteligente."
-        color-texto="white"
+        :video="$hero['video']"
+        :titulo="$hero['titulo']"
+        :descripcion="$hero['descripcion']"
+        :color-texto="$hero['colorTexto']"
     />
+@endif
 
     <x-inicio.nosotros />
     <x-inicio.estadisticas />

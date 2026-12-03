@@ -8,57 +8,21 @@
             color-texto="#172033"
         />
 
-        <x-integrante
-            seccion="servicios"
-            id="orla"
-            imagen="images/orla.jpeg"
-            nombre="Orlabel Azcorra"
-            etiqueta="LATI"
-            clase-etiqueta="sub-servicios"
-            descripcion="Encargada de gestión de proyectos, programación front-end y servicios de repostería integral"
-        />
+        @foreach($integrantes as $integrante)
 
-        <x-integrante
-            seccion="nosotros"
-            id="juan"
-            imagen="images/juan.jpeg"
-            nombre="Juan Sanchez"
-            etiqueta="LATI"
-            clase-etiqueta="etiqueta"
-            descripcion="Encargado de bases de datos, relaciones publicas y responsabilidad social"
-            :invertido="true"
-        />
+            <x-integrante
+                :seccion="$loop->odd ? 'servicios' : 'nosotros'"
+                :id="'integrante-' . $integrante->id"
+                :imagen="$integrante->imagen"
+                :nombre="$integrante->nombre"
+                :etiqueta="$integrante->etiqueta"
+                :clase-etiqueta="$loop->odd ? 'sub-servicios' : 'etiqueta'"
+                :descripcion="$integrante->descripcion"
+                :invertido="$loop->even"
+            />
 
-        <x-integrante
-            seccion="servicios"
-            id="Emma"
-            imagen="images/ema.jpeg"
-            nombre="Emmanuel Soto"
-            etiqueta="LATI"
-            clase-etiqueta="sub-servicios"
-            descripcion="Encargado de programación back-end, seguridad informática y sistemas de comunicación"
-        />
+        @endforeach
 
-        <x-integrante
-            seccion="nosotros"
-            id="daniel"
-            imagen="images/daniel.jpeg"
-            nombre="Daniel Tun"
-            etiqueta="LATI"
-            clase-etiqueta="etiqueta"
-            descripcion="Encargado de programación full-stack, diseño gráfico y marketing digital"
-            :invertido="true"
-        />
-
-        <x-integrante
-            seccion="servicios"
-            id="adri"
-            imagen="images/adri.jpeg"
-            nombre="Adriana Rodriguez"
-            etiqueta="LATI"
-            clase-etiqueta="sub-servicios"
-            descripcion="Encargada de sistemas de información, análisis de datos y servicios de catering"
-        />
     </main>
 
     <x-footer />
