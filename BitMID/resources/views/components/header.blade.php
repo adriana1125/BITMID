@@ -1,3 +1,15 @@
+
+@php
+    // Recuperar el nombre de la empresa que inició sesión.
+    $nombreEmpresaNavbar = null;
+
+    if (session()->has('empresa_id')) {
+        $nombreEmpresaNavbar = DB::table('empresas')
+            ->where('id', session('empresa_id'))
+            ->value('nombre');
+    }
+@endphp
+
 <!-- BARRA DE NAVEGACIÓN -->
 <header>
     <nav class="navbar">
@@ -14,9 +26,9 @@
                 <a href="{{ route('soluciones') }}">Soluciones</a>
             </li>
 
-           <li>
-    <a href="{{ route('servicios') }}">Servicios</a>
-        </li>
+            <li>
+                <a href="{{ route('servicios') }}">Servicios</a>
+            </li>
 
             <li>
                 <a href="{{ route('nosotros') }}">Nosotros</a>
@@ -27,62 +39,67 @@
             </li>
         </ul>
 
-      
-<div class="boton-login">
+        <div class="boton-login">
 
-    <div class="dropdown-perfil">
+            <div class="dropdown-perfil">
 
-        <!-- Botón del icono de perfil -->
-        <button type="button"
-                class="btn-perfil"
-                id="btnPerfil"
-                aria-label="Menú de usuario"
-                aria-expanded="false">
+                <!-- Botón del icono de perfil y nombre de empresa -->
+                <button type="button"
+                        class="btn-perfil"
+                        id="btnPerfil"
+                        aria-label="Menú de usuario"
+                        aria-expanded="false">
 
-            <i class="fa-solid fa-user"></i>
+                    <i class="fa-solid fa-user"></i>
 
-        </button>
+                    @if(session()->has('usuario_demo'))
+                        <span class="nombre-empresa-navbar">
+                            {{ $nombreEmpresaNavbar }}
+                        </span>
+                    @endif
 
-        <!-- Menú desplegable -->
-        <div class="dropdown-menu-perfil" id="menuPerfil">
+                </button>
 
-            @if(session()->has('usuario_demo'))
+                <!-- Menú desplegable -->
+                <div class="dropdown-menu-perfil" id="menuPerfil">
 
-                <!-- Opciones para usuarios con sesión iniciada -->
-                <a href="{{ route('perfil') }}">
-                    <i class="fa-regular fa-user"></i>
-                    Mi perfil
-                </a>
+                    @if(session()->has('usuario_demo'))
 
-                <form action="{{ route('cerrar.sesion') }}" method="POST">
-                    @csrf
+                        <!-- Opciones para usuarios con sesión iniciada -->
+                        <a href="{{ route('perfil') }}">
+                            <i class="fa-regular fa-user"></i>
+                            Mi perfil
+                        </a>
 
-                    <button type="submit">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        Cerrar sesión
-                    </button>
-                </form>
+                        <form action="{{ route('cerrar.sesion') }}" method="POST">
+                            @csrf
 
-            @else
+                            <button type="submit">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                Cerrar sesión
+                            </button>
+                        </form>
 
-                <!-- Opciones para visitantes -->
-                <a href="{{ route('login') }}">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                    Iniciar sesión
-                </a>
+                    @else
 
-                <a href="{{ route('registro') }}">
-                    <i class="fa-solid fa-user-plus"></i>
-                    Registrarse
-                </a>
+                        <!-- Opciones para visitantes -->
+                        <a href="{{ route('login') }}">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Iniciar sesión
+                        </a>
 
-            @endif
+                        <a href="{{ route('registro') }}">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Registrarse
+                        </a>
+
+                    @endif
+
+                </div>
+
+            </div>
 
         </div>
-
-    </div>
-
-</div>
 
     </nav>
 </header>

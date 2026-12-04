@@ -46,6 +46,12 @@
                 </x-auth.enlace-extra>
             </div>
 
+            <div class="extra-links">
+    ¿No tienes una cuenta?
+    <x-auth.enlace-extra href="{{ route('registro') }}">
+        Regístrate aquí
+    </x-auth.enlace-extra>
+</div>
             <x-auth.volver href="/">
                 {{ $inicioSesion['enlaceVolver'] }}
             </x-auth.volver>

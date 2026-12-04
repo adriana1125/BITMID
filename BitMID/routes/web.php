@@ -581,16 +581,13 @@ Route::post('/sesion-demo', function (Request $request) {
 // CERRAR SESIÓN
 // ========================================
 
-Route::post('/cerrar-sesion', function () {
+Route::post('/cerrar-sesion', function (Request $request) {
 
-    session()->forget([
-        'usuario_demo',
-        'empresa_id',
-        'registro_empresa',
-        'registro_captcha_validado'
-    ]);
+    // Destruir completamente la sesión del usuario
+    $request->session()->invalidate();
 
-    request()->session()->regenerateToken();
+    // Generar un nuevo token de seguridad
+    $request->session()->regenerateToken();
 
     return redirect()->route('inicio');
 
