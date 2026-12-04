@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 // Obtener los servicios de BitMID
 
 
+// Obtener los servicios de BitMID
 function obtenerServicios()
 {
     $secciones = DB::table('cat_secciones')
@@ -38,18 +39,25 @@ function obtenerServicios()
     $servicios = [];
 
     foreach ($secciones as $seccion) {
-
         $contenido = json_decode($seccion->contenido, true);
 
-       $servicios[] = [
-    'id' => $seccion->id,
-    'nombre' => $seccion->nombre_seccion,
-    'titulo' => $contenido['titulo'] ?? '',
-    'descripcion' => $contenido['descripcion'] ?? '',
-    'detalle' => $contenido['descripcion'] ?? '',
-    'imagen' => $seccion->url,
-    'ruta' => $contenido['ruta'] ?? '',
-    ];
+        $ruta = match ((int) $seccion->id) {
+            1 => route('servicios.desarrollo-software'),
+            2 => route('servicios.soluciones-web'),
+            3 => route('servicios.soporte-tecnologico'),
+            4 => route('servicios.ciberseguridad'),
+            default => null,
+        };
+
+        $servicios[] = [
+            'id' => $seccion->id,
+            'nombre' => $seccion->nombre_seccion,
+            'titulo' => $contenido['titulo'] ?? '',
+            'descripcion' => $contenido['descripcion'] ?? '',
+            'detalle' => $contenido['descripcion'] ?? '',
+            'imagen' => $seccion->url,
+            'ruta' => $ruta,
+        ];
     }
 
     return $servicios;
@@ -835,28 +843,31 @@ Route::get('/servicios', function () {
 // ========================================
 // FORMULARIOS INDIVIDUALES DE SERVICIOS
 // ========================================
+Route::get('/servicios/desarrollo-software', function () {
+    $solicitud = obtenerSolicitudServicio('solicitud_desarrollo');
+
+    return view('servicios.desarrollo-software', compact('solicitud'));
+})->name('servicios.desarrollo-software');
 
 Route::get('/servicios/soluciones-web', function () {
-
     $solicitud = obtenerSolicitudServicio('solicitud_web');
 
     return view('servicios.soluciones-web', compact('solicitud'));
+})->name('servicios.soluciones-web');
 
-});
 
 Route::get('/servicios/soporte-tecnologico', function () {
-
     $solicitud = obtenerSolicitudServicio('solicitud_soporte');
 
     return view('servicios.soporte-tecnologico', compact('solicitud'));
+})->name('servicios.soporte-tecnologico');
 
-});
 
 Route::get('/servicios/ciberseguridad', function () {
     $solicitud = obtenerSolicitudServicio('solicitud_ciberseguridad');
 
     return view('servicios.ciberseguridad', compact('solicitud'));
-});
+})->name('servicios.ciberseguridad');
 
 
 // ========================================

@@ -22,13 +22,16 @@
         :pasos-proceso="$pasosProceso"
     />
 
-    <x-catalogo-servicios :servicios="$servicios" />
+    <x-catalogo-servicios
+        :servicios="$servicios"
+        :registrado="session()->has('usuario_demo')"
+    />
 
     <x-modal-informacion
         id="modal-servicio"
         titulo-id="modal-servicio-titulo"
         descripcion-id="modal-servicio-descripcion"
-        selector=".servicio-boton"
+        selector=".servicio-boton[data-titulo]"
         mensaje="¿Te interesa implementar esta solución en tu empresa? Inicia sesión en BitMID para comenzar."
     />
 
