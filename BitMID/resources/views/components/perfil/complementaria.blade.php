@@ -1,28 +1,38 @@
 @props(['empresa' => null])
 
-<x-perfil.seccion titulo="Información complementaria" form-id="form-complementaria" :accion="route('perfil.actualizar.complementaria')">
+<x-perfil.seccion
+    titulo="Información complementaria"
+    form-id="form-complementaria"
+    :accion="route('perfil.actualizar.complementaria')"
+>
+    <!-- TELÉFONO -->
+
     <x-campo-form
         label="Teléfono de contacto"
         type="tel"
         name="telefono"
-        :value="old('telefono', session('empresa_complementaria.telefono', $empresa->telefono ?? '999 123 4567'))"
+        :value="old('telefono', $empresa->telefono ?? '')"
         clase-campo="edit-field"
     />
+
+    <!-- SITIO WEB -->
 
     <x-campo-form
         label="Sitio web"
         type="text"
         name="sitio_web"
-        :value="old('sitio_web', session('empresa_complementaria.sitio_web', $empresa->sitio_web ?? 'www.empresa.com'))"
+        :value="old('sitio_web', $empresa->sitio_web ?? '')"
         :required="false"
         clase-campo="edit-field"
     />
+
+    <!-- DESCRIPCIÓN -->
 
     <x-campo-form
         label="Descripción de la empresa"
         type="textarea"
         name="descripcion"
-        :value="old('descripcion', session('empresa_complementaria.descripcion', $empresa->descripcion ?? 'Empresa dedicada a ofrecer soluciones tecnológicas.'))"
+        :value="old('descripcion', $empresa->descripcion ?? '')"
         :required="false"
         clase-campo="edit-field"
         estilo-campo="grid-column: 1 / -1;"
@@ -32,25 +42,27 @@
         <x-perfil.tarjeta
             icono="📞"
             titulo="Teléfono de contacto"
-            :valor="session('empresa_complementaria.telefono', $empresa->telefono ?? '999 123 4567')"
+            :valor="$empresa->telefono ?? 'No disponible'"
         />
 
         <x-perfil.tarjeta
             icono="🌐"
             titulo="Sitio web"
-            :valor="session('empresa_complementaria.sitio_web', $empresa->sitio_web ?? 'www.empresa.com')"
+            :valor="$empresa->sitio_web ?? 'No disponible'"
         />
 
         <x-perfil.tarjeta
             icono="📅"
             titulo="Fecha de registro"
-            :valor="isset($empresa->created_at) ? $empresa->created_at->format('d/m/Y') : '20/11/2026'"
+            :valor="$empresa && $empresa->created_at
+                ? \Carbon\Carbon::parse($empresa->created_at)->format('d/m/Y')
+                : 'No disponible'"
         />
 
         <x-perfil.tarjeta
             icono="📝"
             titulo="Descripción de la empresa"
-            :valor="session('empresa_complementaria.descripcion', $empresa->descripcion ?? 'Empresa dedicada a ofrecer soluciones tecnológicas.')"
+            :valor="$empresa->descripcion ?? 'No disponible'"
         />
     </x-slot:tarjetas>
 </x-perfil.seccion>

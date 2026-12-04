@@ -9,10 +9,19 @@
     />
 @endif
 
-    <x-inicio.nosotros />
-    <x-inicio.estadisticas />
-    <x-inicio.ventajas />
-    <x-inicio.proceso />
+@if($nosotrosInicio)
+    <x-inicio.nosotros :nosotros="$nosotrosInicio" />
+@endif
+
+    <x-inicio.estadisticas :estadisticas="$estadisticas" />
+
+    <x-inicio.ventajas :ventajas-inicio="$ventajasInicio" />
+
+    <x-inicio.proceso
+        :proceso-inicio="$procesoInicio"
+        :pasos-proceso="$pasosProceso"
+    />
+
     <x-catalogo-servicios :servicios="$servicios" />
 
     <x-modal-informacion
@@ -23,6 +32,7 @@
         mensaje="¿Te interesa implementar esta solución en tu empresa? Inicia sesión en BitMID para comenzar."
     />
 
-    <x-contacto-form />
-    <x-footer />
+    <x-contacto-form :contacto-inicio="$contactoInicio" />
+
+    <x-footer :footer="$footer" />
 </x-layouts.sitio>

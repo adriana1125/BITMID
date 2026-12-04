@@ -1,25 +1,21 @@
 @props(['empresa' => null])
 
 <div class="profile-header">
-
     <div class="company-info">
-
         <h2>
-            {{ $empresa->nombre ?? 'Tecnologías del Sureste S.A. de C.V.' }}
+            {{ $empresa->nombre ?? 'Nombre de la empresa' }}
         </h2>
 
         <p>
-            {{ $empresa->correo ?? 'contacto@empresa.com' }}
+            {{ $empresa->correo ?? 'Correo no disponible' }}
         </p>
 
         <span class="company-type">
-            {{ $empresa->giro ?? 'Servicios' }}
+            {{ $empresa->giro ?? 'Giro no especificado' }}
         </span>
-
     </div>
 
     <button class="btn-edit">
         Editar perfil
     </button>
-
 </div>

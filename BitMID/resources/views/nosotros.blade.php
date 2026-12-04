@@ -25,5 +25,5 @@
 
     </main>
 
-    <x-footer />
+    <x-footer :footer="$footer" />
 </x-layouts.sitio>

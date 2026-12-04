@@ -9,6 +9,14 @@
             Crea tus credenciales para comenzar tu proceso de transformación digital.
         </x-auth.descripcion>
 
+        @if ($errors->any())
+            <div class="errores-formulario">
+                @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
+
         <form action="{{ route('registro.continuar') }}" method="POST">
             @csrf
 

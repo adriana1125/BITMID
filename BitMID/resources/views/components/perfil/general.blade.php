@@ -1,13 +1,18 @@
 @props(['empresa' => null])
 
-<x-perfil.seccion titulo="Información general" form-id="form-general" :accion="route('perfil.actualizar.general')" :validar-cancelar="true">
+<x-perfil.seccion
+    titulo="Información general"
+    form-id="form-general"
+    :accion="route('perfil.actualizar.general')"
+    :validar-cancelar="true"
+>
     <!-- CORREO ELECTRÓNICO -->
 
     <x-campo-form
         label="Correo electrónico"
         type="email"
         name="correo"
-        :value="old('correo', session('empresa_general.correo', $empresa->correo ?? 'contacto@empresa.com'))"
+        :value="old('correo', $empresa->correo ?? '')"
         clase-campo="edit-field"
         :marca-requerido="true"
     />
@@ -18,24 +23,42 @@
         label="Nombre de la empresa"
         type="text"
         name="nombre"
-        :value="old('nombre', session('empresa_general.nombre', $empresa->nombre ?? 'Tecnologías del Sureste S.A. de C.V.'))"
+        :value="old('nombre', $empresa->nombre ?? '')"
         clase-campo="edit-field"
         :marca-requerido="true"
     />
 
     <!-- GIRO EMPRESARIAL -->
 
-    <x-campo-form label="Giro empresarial" type="select" name="giro" clase-campo="edit-field" :marca-requerido="true">
-        @foreach(['Servicios', 'Comercio', 'Manufactura'] as $giro)
+    <x-campo-form
+        label="Giro empresarial"
+        type="select"
+        name="giro"
+        clase-campo="edit-field"
+        :marca-requerido="true"
+    >
+        <option value="">Seleccione una opción</option>
 
-            <option value="{{ $giro }}"
-                {{ old('giro', session('empresa_general.giro', $empresa->giro ?? 'Servicios')) == $giro ? 'selected' : '' }}>
+        <option
+            value="servicios"
+            {{ old('giro', $empresa->giro ?? '') === 'servicios' ? 'selected' : '' }}
+        >
+            Servicios
+        </option>
 
-                {{ $giro }}
+        <option
+            value="comercio"
+            {{ old('giro', $empresa->giro ?? '') === 'comercio' ? 'selected' : '' }}
+        >
+            Comercio
+        </option>
 
-            </option>
-
-        @endforeach
+        <option
+            value="industrial"
+            {{ old('giro', $empresa->giro ?? '') === 'industrial' ? 'selected' : '' }}
+        >
+            Manufactura
+        </option>
     </x-campo-form>
 
     <!-- NÚMERO DE EMPLEADOS -->
@@ -44,7 +67,7 @@
         label="Número de empleados"
         type="text"
         name="empleados"
-        :value="old('empleados', session('empresa_general.empleados', $empresa->empleados ?? '15 - 50 empleados'))"
+        :value="old('empleados', $empresa->empleados ?? '')"
         clase-campo="edit-field"
         :marca-requerido="true"
     />
@@ -55,7 +78,7 @@
         label="Estado"
         type="text"
         name="estado"
-        :value="old('estado', session('empresa_general.estado', $empresa->estado ?? 'Yucatán'))"
+        :value="old('estado', $empresa->estado ?? '')"
         clase-campo="edit-field"
         :marca-requerido="true"
     />
@@ -64,31 +87,31 @@
         <x-perfil.tarjeta
             icono="✉"
             titulo="Correo electrónico"
-            :valor="session('empresa_general.correo', $empresa->correo ?? 'contacto@empresa.com')"
+            :valor="$empresa->correo ?? 'No disponible'"
         />
 
         <x-perfil.tarjeta
             icono="🏢"
             titulo="Nombre de la empresa"
-            :valor="session('empresa_general.nombre', $empresa->nombre ?? 'Tecnologías del Sureste S.A. de C.V.')"
+            :valor="$empresa->nombre ?? 'No disponible'"
         />
 
         <x-perfil.tarjeta
             icono="📊"
             titulo="Giro empresarial"
-            :valor="session('empresa_general.giro', $empresa->giro ?? 'Servicios')"
+            :valor="$empresa->giro ?? 'No disponible'"
         />
 
         <x-perfil.tarjeta
             icono="👥"
             titulo="Número de empleados"
-            :valor="session('empresa_general.empleados', $empresa->empleados ?? '15 - 50 empleados')"
+            :valor="$empresa->empleados ?? 'No disponible'"
         />
 
         <x-perfil.tarjeta
             icono="📍"
             titulo="Estado"
-            :valor="session('empresa_general.estado', $empresa->estado ?? 'Yucatán')"
+            :valor="$empresa->estado ?? 'No disponible'"
         />
     </x-slot:tarjetas>
 </x-perfil.seccion>

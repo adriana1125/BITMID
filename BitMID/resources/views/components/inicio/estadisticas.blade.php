@@ -1,15 +1,12 @@
+@props(['estadisticas'])
+
 <section class="estadisticas">
-
     <div class="estadisticas-contenido">
-
-        <x-inicio.estadistica titulo="+50" descripcion="Proyectos completados" />
-
-        <x-inicio.estadistica titulo="+30" descripcion="Clientes satisfechos" />
-
-        <x-inicio.estadistica titulo="24/7" descripcion="Soporte técnico" />
-
-        <x-inicio.estadistica titulo="99%" descripcion="Disponibilidad" />
-
+        @foreach($estadisticas as $estadistica)
+            <x-inicio.estadistica
+                :titulo="$estadistica['titulo']"
+                :descripcion="$estadistica['descripcion']"
+            />
+        @endforeach
     </div>
-
 </section>

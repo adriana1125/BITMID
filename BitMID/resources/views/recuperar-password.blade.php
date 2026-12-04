@@ -1,37 +1,40 @@
-<x-layouts.auth titulo="Recuperar Contraseña">
-    <x-auth-card :logo="false">
-        <x-auth.titulo>
-            Recuperar contraseña
-        </x-auth.titulo>
+@if($recuperarPassword)
+    <x-layouts.auth :titulo="$recuperarPassword['tituloPagina']">
+        <x-auth-card :logo="false">
 
-        <x-auth.descripcion>
-            Ingresa tu correo electrónico y te enviaremos instrucciones
-        </x-auth.descripcion>
+            <x-auth.titulo>
+                {{ $recuperarPassword['titulo'] }}
+            </x-auth.titulo>
 
-        @if(session('success'))
-            <x-auth.mensaje>
-                {{ session('success') }}
-            </x-auth.mensaje>
-        @endif
+            <x-auth.descripcion>
+                {{ $recuperarPassword['descripcion'] }}
+            </x-auth.descripcion>
 
-        <form method="POST" action="{{ route('password.email') }}">
-            @csrf
+            @if(session('success'))
+                <x-auth.mensaje>
+                    {{ session('success') }}
+                </x-auth.mensaje>
+            @endif
 
-            <x-campo-form
-                label="Correo electrónico"
-                type="email"
-                name="email"
-                placeholder="ejemplo@correo.com"
-            />
+            <form method="POST" action="{{ route('password.email') }}">
+                @csrf
 
-            <x-auth.boton type="submit">
-                Enviar enlace
-            </x-auth.boton>
-        </form>
+                <x-campo-form
+                    :label="$recuperarPassword['mensajeCorreo']"
+                    type="email"
+                    name="email"
+                    :placeholder="$recuperarPassword['placeholderCorreo']"
+                />
 
-        <a href="{{ route('login') }}" class="volver">
-            ← Regresar al inicio de sesión
-        </a>
+                <x-auth.boton type="submit">
+                    {{ $recuperarPassword['textoBoton'] }}
+                </x-auth.boton>
+            </form>
 
-    </x-auth-card>
-</x-layouts.auth>
+            <a href="{{ route('login') }}" class="volver">
+                {{ $recuperarPassword['textoRegresar'] }}
+            </a>
+
+        </x-auth-card>
+    </x-layouts.auth>
+@endif

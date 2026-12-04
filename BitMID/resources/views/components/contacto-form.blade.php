@@ -1,11 +1,12 @@
-<section class="contacto" id="contacto">
+@props(['contactoInicio'])
 
+<section class="contacto" id="contacto">
     <div class="contacto-contenido">
 
-        <h2>¿Tienes un proyecto en mente?</h2>
+        <h2>{{ $contactoInicio['titulo'] }}</h2>
 
         <p class="subtitulo">
-            Cuéntanos sobre tu proyecto y nos pondremos en contacto contigo.
+            {{ $contactoInicio['subtitulo'] }}
         </p>
 
         <form class="formulario" action="{{ route('contacto.enviar') }}" method="POST">
@@ -37,9 +38,7 @@
             />
 
             <x-captcha accion="contacto" :mostrar-exito="true">Enviar mensaje</x-captcha>
-
         </form>
 
     </div>
-
 </section>
