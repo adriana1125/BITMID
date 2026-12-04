@@ -41,14 +41,15 @@ function obtenerServicios()
 
         $contenido = json_decode($seccion->contenido, true);
 
-        $servicios[] = [
-            'id' => $seccion->id,
-            'nombre' => $seccion->nombre_seccion,
-            'titulo' => $contenido['titulo'] ?? '',
-            'descripcion' => $contenido['descripcion'] ?? '',
-            'detalle' => $contenido['descripcion'] ?? '',
-            'imagen' => $seccion->url,
-        ];
+       $servicios[] = [
+    'id' => $seccion->id,
+    'nombre' => $seccion->nombre_seccion,
+    'titulo' => $contenido['titulo'] ?? '',
+    'descripcion' => $contenido['descripcion'] ?? '',
+    'detalle' => $contenido['descripcion'] ?? '',
+    'imagen' => $seccion->url,
+    'ruta' => $contenido['ruta'] ?? '',
+    ];
     }
 
     return $servicios;
